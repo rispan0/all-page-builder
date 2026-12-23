@@ -1,0 +1,48 @@
+{
+  "id": "proj-1797924083193",
+  "name": "Wildroot",
+  "slug": "widtroot-pai",
+  "logo": null,
+  "palette": "slate-neutral",
+  "typeface": "geist",
+  "created_at": "2026-12-22T07:21:23.193867400+00:00",
+  "updated_at": "2026-12-22T07:29:10.145450800+00:00",
+  "layout": {
+    "id": "lay-1797924083193",
+    "link_size": "medium",
+    "show_theme_toggle": false,
+    "nav_alignment": "right",
+    "navbar_behavior": "transparent",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": "[{\"id\":\"l1\",\"label\":\"Home\",\"url\":\"#story\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l2\",\"label\":\"Products\",\"url\":\"#story\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l3\",\"label\":\"Promotions\",\"url\":\"#story\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l4\",\"label\":\"Stores\",\"url\":\"#story\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l5\",\"label\":\"About\",\"url\":\"#story\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l6\",\"label\":\"Contact\",\"url\":\"#story\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l7\",\"label\":\"Log In\",\"url\":\"#story\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0}]",
+    "transparent_json": null,
+    "created_at": "2026-12-22T07:21:23.193867400+00:00",
+    "updated_at": "2026-12-22T07:36:27.122393800+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1797924083193",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-22T07:21:23.193867400+00:00",
+      "updated_at": "2026-12-22T07:21:23.193867400+00:00",
+      "sections": [
+        {
+          "id": "sec-b72080c7-a89c-445b-905f-0e8e8a8f60a3",
+          "section_key": "story",
+          "component_type": "custom",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/story.html",
+          "props_json": null,
+          "created_at": "2026-12-22T07:29:05.424898400+00:00",
+          "updated_at": "2026-12-22T07:34:00.615438400+00:00"
+        }
+      ]
+    }
+  ]
+}

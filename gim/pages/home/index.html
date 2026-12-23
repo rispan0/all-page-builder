@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Copperline Gym</title>
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(1 0 0);--foreground:oklch(0.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(0.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--muted-foreground:oklch(0.556 0 0);--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--border:oklch(0 0 0 / 7%);--input:oklch(0 0 0 / 7%);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}.dark{--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card:oklch(0.205 0 0);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.205 0 0);--popover-foreground:oklch(0.985 0 0);--muted:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--border:oklch(1 0 0 / 7%);--input:oklch(1 0 0 / 7%);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="light"]{--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="dark"]{--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&amp;family=Outfit:wght@100..900&amp;display=swap">
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 data-[alignment=left]:[&_nav]:justify-start [&_.nav-links]:justify-start data-[link-size=medium]:[&_nav_a]:text-sm data-[link-size=medium]:[&_nav_a]:py-1.5 data-[link-size=medium]:[&_nav_a]:px-3 [&_[data-theme-toggle]]:hidden" data-behavior="transparent" data-transparent-position="fixed" data-transparent-bg-initial="none" data-transparent-text-initial="light" data-transparent-bg-scrolled="dark" data-transparent-text-scrolled="light" data-link-size="medium" data-alignment="left">
+    <nav class="w-full text-white [--u:min(calc(100vw/1440),calc(100vh/900))] max-[820px]:[--u:min(calc(100vw/390),calc(100vh/844))] [@media(max-aspect-ratio:3/4)]:[--u:min(calc(100vw/390),calc(100vh/844))] [html_body_header#pb-layout-header:has(&)]:!bg-transparent [html_body_header#pb-layout-header:has(&)]:!border-transparent [html_body_header#pb-layout-header:has(&)]:!shadow-none [html_body_header#pb-layout-header:has(&)]:![backdrop-filter:none]">
+  <div class="flex w-full items-center h-[calc(90*var(--u))] pl-[calc(46*var(--u))] pr-[calc(26*var(--u))] max-[820px]:h-[calc(70*var(--u))] max-[820px]:pl-[calc(18*var(--u))] max-[820px]:pr-[calc(16*var(--u))] [@media(max-aspect-ratio:3/4)]:h-[calc(70*var(--u))]">
+    <a href="/" data-slot="brand-logo" aria-label="Copperline Gym" class="block shrink-0 font-['Montserrat'] [--logo:calc(29*var(--u))] max-[820px]:[--logo:calc(20*var(--u))] [@media(max-aspect-ratio:3/4)]:[--logo:calc(20*var(--u))] [&_div]:!hidden [&_span]:!block [&_span_span]:w-min [&_span_span]:!font-['Montserrat'] [&_span_span]:!font-extrabold [&_span_span]:uppercase [&_span_span]:!tracking-[-0.01em] [&_span_span]:!text-[length:var(--logo)] [&_span_span]:!leading-[0.88] [&_span_span]:!text-[#E8B48A] [&_span_span]:first-line:!text-white">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">C</div>
+      <span class="text-lg font-heading font-bold tracking-tight">Copperline Gym</span></span>
+    </a>
+    <div class="nav-links hidden md:flex [@media(max-aspect-ratio:3/4)]:!hidden max-[820px]:!hidden items-center ml-[calc(60*var(--u))] gap-[calc(40*var(--u))] font-['Outfit'] font-medium [html_body_header#pb-layout-header_&_a]:!p-0 [html_body_header#pb-layout-header_&_a]:!text-[length:calc(17*var(--u))] [html_body_header#pb-layout-header_&_a]:!text-white [&_a]:!opacity-100 [&_a]:!font-['Outfit'] [&_a]:whitespace-nowrap [&_a:hover]:!bg-transparent [&_a:nth-child(2)]:after:content-['▾'] [&_a:nth-child(3)]:after:content-['▾'] [&_a:nth-child(5)]:after:content-['▾'] [&_a:nth-child(6)]:after:content-['▾'] [&_a]:after:ml-[calc(6*var(--u))] [&_a]:after:text-[0.75em]">
+      <a href="/" data-nav-id="link-1" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Home</a>
+      <a href="#flythrough" data-nav-id="link-2" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Training</a>
+      <a href="#flythrough" data-nav-id="link-3" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Zones</a>
+      <a href="#flythrough" data-nav-id="link-4" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Coaches</a>
+      <a href="#flythrough" data-nav-id="link-5" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Membership</a>
+      <a href="#flythrough" data-nav-id="link-6" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Visit</a>
+    </div>
+    <div class="ml-auto flex shrink-0 items-center gap-[calc(40*var(--u))] font-['Outfit']">
+      <a href="#" data-placeholder="login" class="text-white font-medium text-[length:calc(17*var(--u))] max-[820px]:hidden [@media(max-aspect-ratio:3/4)]:hidden">Login</a>
+      <span aria-hidden="true" class="block text-white max-[820px]:hidden [@media(max-aspect-ratio:3/4)]:hidden"><svg class="lucide lucide-search h-[calc(26*var(--u))] w-[calc(26*var(--u))]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg></span>
+      <a href="https://wa.me/62XXXXXXXXXX?text=I%20want%20to%20start%20my%20free%20trial" target="_blank" rel="noopener" data-placeholder="whatsapp" class="inline-flex items-center rounded-full bg-[#E8B48A] [html_body_header#pb-layout-header_&]:!text-[#2a1406] font-semibold whitespace-nowrap h-[calc(46*var(--u))] px-[calc(26*var(--u))] text-[length:calc(18*var(--u))] max-[820px]:h-[calc(38*var(--u))] max-[820px]:text-[length:calc(14*var(--u))] max-[820px]:px-[calc(18*var(--u))] [@media(max-aspect-ratio:3/4)]:h-[calc(38*var(--u))] [@media(max-aspect-ratio:3/4)]:text-[length:calc(14*var(--u))]">Start Free Trial</a>
+      <button type="button" data-theme-toggle="true" aria-label="Toggle theme" class="hidden"><svg class="hidden dark:block h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle></svg><svg class="block dark:hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+      <button type="button" data-action="toggle-mobile-menu" aria-label="Toggle mobile menu" class="hidden"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"></path></svg></button>
+    </div>
+  </div>
+  <div id="mobile-menu" class="hidden">
+    <a href="/" data-nav-id="link-1" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Home</a>
+    <a href="#flythrough" data-nav-id="link-2" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Training</a>
+    <a href="#flythrough" data-nav-id="link-3" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Zones</a>
+    <a href="#flythrough" data-nav-id="link-4" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Coaches</a>
+    <a href="#flythrough" data-nav-id="link-5" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Membership</a>
+    <a href="#flythrough" data-nav-id="link-6" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Visit</a>
+  </div>
+</nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="flythrough" data-section-key="flythrough" data-component-type="hero" data-section-id="sec-aa94d5dd-f7d3-461e-8a2c-c845bb799f6a">
+  <div class="stage">
+    <img class="film-box plate" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_073007_fd088ed5-20f7-442a-bb2f-c7918a9896ce.png&amp;w=1920&amp;q=85" alt="Long dark gym aisle with a timber ceiling and copper strip lights">
+    <canvas class="film-box film" width="1280" height="720" aria-hidden="true" data-film="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_075950_92b83b6a-b2f5-4cc9-8670-b633e9ff612d.mp4"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="scene">
+      <div class="sign sign-a"><span>Copperline</span><small>Performance</small></div>
+      <div class="sign sign-b"><span>Earn<br>every rep.</span></div>
+      <p class="wall">Every<br>rep.</p>
+
+      <div class="zone glass">
+        <h3>Strength<br>Zone</h3>
+        <p>Racks, platforms and certified coaches on the floor every hour.</p>
+        <div class="more"><div><span>Start a program</span></div></div>
+        <div class="zone-actions">
+          <button type="button" class="pill solid explore">Explore</button>
+          <a class="pill line coach" href="https://wa.me/62XXXXXXXXXX?text=I%20would%20like%20to%20book%20a%20coach%20at%20Copperline%20Gym" target="_blank" rel="noopener" data-placeholder="whatsapp">Book a Coach</a>
+        </div>
+      </div>
+
+      <div class="plans">
+        <article class="plan glass">
+          <div class="ph tl"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_073050_dd53c3b9-fb22-4501-baad-2df28fde9e1d.png&amp;w=900&amp;q=85" alt="Member in a black long-sleeve top"></div>
+          <h4>Core</h4>
+          <span class="sub">Gym floor access</span>
+          <p>Every zone, open early till late.</p>
+          <a class="pill solid" href="https://wa.me/62XXXXXXXXXX?text=I%20want%20to%20choose%20the%20Core%20membership" target="_blank" rel="noopener" data-placeholder="whatsapp">Choose Core</a>
+        </article>
+        <article class="plan glass">
+          <div class="ph tr"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_073050_dd53c3b9-fb22-4501-baad-2df28fde9e1d.png&amp;w=900&amp;q=85" alt="Member in a grey tee"></div>
+          <h4>Pro</h4>
+          <span class="sub">Classes and gym</span>
+          <p>All classes plus the full gym floor.</p>
+          <a class="pill line" href="https://wa.me/62XXXXXXXXXX?text=I%20want%20a%20free%20trial%20of%20the%20Pro%20membership" target="_blank" rel="noopener" data-placeholder="whatsapp">Start Free Trial</a>
+        </article>
+        <article class="plan glass elite">
+          <div class="ph bl"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_073050_dd53c3b9-fb22-4501-baad-2df28fde9e1d.png&amp;w=900&amp;q=85" alt="Member in a copper zip jacket"></div>
+          <h4>Elite</h4>
+          <span class="sub">Unlimited access</span>
+          <p>Coaching, recovery and every class, any time you like.</p>
+          <a class="pill solid" href="https://wa.me/62XXXXXXXXXX?text=I%20want%20a%20free%20trial%20of%20the%20Elite%20membership" target="_blank" rel="noopener" data-placeholder="whatsapp">Start Free Trial</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1><span>Stronger</span><span>starts</span><span>here.</span></h1>
+    </div>
+
+    <div class="over">
+      <div class="slide s1">
+        <h2>Outwork<br>yesterday.</h2>
+        <a class="pill ghost" href="https://wa.me/62XXXXXXXXXX?text=I%20want%20to%20start%20my%20free%20trial" target="_blank" rel="noopener" data-placeholder="whatsapp">Start your free trial</a>
+      </div>
+      <div class="slide s2">
+        <p class="lead">See every zone before<br>your very first visit.</p>
+        <p class="tour">Book a free tour</p>
+        <a class="pill solid" href="https://wa.me/62XXXXXXXXXX?text=I%20want%20to%20book%20a%20free%20tour" target="_blank" rel="noopener" data-placeholder="whatsapp">Start Free Trial</a>
+      </div>
+    </div>
+
+    <button type="button" class="arrow prev" aria-label="Previous slide"><svg class="lucide lucide-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button type="button" class="arrow next" aria-label="Next slide"><svg class="lucide lucide-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="dots" aria-hidden="true"><span class="on"></span><span></span></div>
+    <button type="button" class="dot" aria-label="Back to the start"></button>
+  </div>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <footer class="w-full bg-[#150B04] px-6 py-6 text-center text-sm text-white/70">
+  <p>© 2026 Copperline Gym</p>
+</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,191 @@
+{
+  "id": "proj-1797822497393",
+  "name": "KaosLab",
+  "slug": "apk-baju",
+  "logo": null,
+  "palette": "teal-ocean",
+  "typeface": "outfit-inter",
+  "created_at": "2026-12-21T03:08:17.393506600+00:00",
+  "updated_at": "2026-12-21T03:13:28.653414+00:00",
+  "layout": {
+    "id": "lay-1797822497393",
+    "link_size": "medium",
+    "show_theme_toggle": true,
+    "nav_alignment": "right",
+    "navbar_behavior": "static",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": "[{\"id\":\"link-1\",\"label\":\"Produk\",\"url\":\"#langkah\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-2\",\"label\":\"Galeri\",\"url\":\"#katalog\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-3\",\"label\":\"Harga\",\"url\":\"#harga\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-4\",\"label\":\"FAQ\",\"url\":\"#faq\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-5\",\"label\":\"Yang Baru\",\"url\":\"#baru\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0}]",
+    "transparent_json": null,
+    "created_at": "2026-12-21T03:08:17.393506600+00:00",
+    "updated_at": "2026-12-21T03:16:34.538415300+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1797822497393",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-21T03:08:17.393506600+00:00",
+      "updated_at": "2026-12-21T03:08:17.393506600+00:00",
+      "sections": [
+        {
+          "id": "sec-6079c2f1-9d22-4d37-b83a-434206befb73",
+          "section_key": "hero",
+          "component_type": "custom",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/hero.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:38.043517800+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-78dd303b-56a2-4d7d-8096-dfc7e2cf58c0",
+          "section_key": "strip",
+          "component_type": "custom",
+          "position": 1,
+          "is_visible": true,
+          "file_path": "pages/home/sections/strip.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:38.400654800+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-53a538b8-6e88-4c42-a934-49c03c753caf",
+          "section_key": "pernyataan",
+          "component_type": "custom",
+          "position": 2,
+          "is_visible": true,
+          "file_path": "pages/home/sections/pernyataan.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:38.700490100+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-e2115260-2451-4c7a-a5fc-1bc1dcb1abbe",
+          "section_key": "langkah",
+          "component_type": "custom",
+          "position": 3,
+          "is_visible": true,
+          "file_path": "pages/home/sections/langkah.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:39.069372+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-e00f35d8-8765-4573-979e-d875c7c64ced",
+          "section_key": "fitur",
+          "component_type": "custom",
+          "position": 4,
+          "is_visible": true,
+          "file_path": "pages/home/sections/fitur.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:39.363463100+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-6e826ca7-ce1e-460e-b6a4-6a75aa3ab613",
+          "section_key": "angka",
+          "component_type": "custom",
+          "position": 5,
+          "is_visible": true,
+          "file_path": "pages/home/sections/angka.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:39.708413+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-a1473c3f-0faa-43c7-aab7-4d0d19255ae6",
+          "section_key": "katalog",
+          "component_type": "custom",
+          "position": 6,
+          "is_visible": true,
+          "file_path": "pages/home/sections/katalog.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:40.010961300+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-646a1f37-01f0-4bbd-881a-7f2d8f9b4674",
+          "section_key": "cetak",
+          "component_type": "custom",
+          "position": 7,
+          "is_visible": true,
+          "file_path": "pages/home/sections/cetak.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:40.338024700+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-c952ea46-e109-4b3d-a3af-151dae94079a",
+          "section_key": "banding",
+          "component_type": "custom",
+          "position": 8,
+          "is_visible": true,
+          "file_path": "pages/home/sections/banding.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:40.699778900+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-5be5f41d-e177-4616-a78d-d431976fc73a",
+          "section_key": "untuk",
+          "component_type": "custom",
+          "position": 9,
+          "is_visible": true,
+          "file_path": "pages/home/sections/untuk.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:41.159879300+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-c544f97b-238a-4918-8357-04cbcd1410f3",
+          "section_key": "harga",
+          "component_type": "custom",
+          "position": 10,
+          "is_visible": true,
+          "file_path": "pages/home/sections/harga.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:41.261089800+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-99646b17-f8b6-4daa-8af6-1d92c45f964b",
+          "section_key": "baru",
+          "component_type": "custom",
+          "position": 11,
+          "is_visible": true,
+          "file_path": "pages/home/sections/baru.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:41.570569100+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-dcf94c2f-8f16-4235-8faf-0c728561d7d2",
+          "section_key": "faq",
+          "component_type": "custom",
+          "position": 12,
+          "is_visible": true,
+          "file_path": "pages/home/sections/faq.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:41.878336700+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        },
+        {
+          "id": "sec-5a671517-355d-494e-9d83-d4b1747c6423",
+          "section_key": "penutup",
+          "component_type": "custom",
+          "position": 13,
+          "is_visible": true,
+          "file_path": "pages/home/sections/penutup.html",
+          "props_json": null,
+          "created_at": "2026-12-21T03:13:42.106522400+00:00",
+          "updated_at": "2026-12-21T03:19:17.643645100+00:00"
+        }
+      ]
+    }
+  ]
+}

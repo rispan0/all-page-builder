@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Rimba</title>
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(1 0 0);--foreground:oklch(0.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(0.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--muted-foreground:oklch(0.556 0 0);--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--border:oklch(0 0 0 / 7%);--input:oklch(0 0 0 / 7%);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}.dark{--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card:oklch(0.205 0 0);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.205 0 0);--popover-foreground:oklch(0.985 0 0);--muted:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--border:oklch(1 0 0 / 7%);--input:oklch(1 0 0 / 7%);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="light"]{--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="dark"]{--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap">
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 data-[alignment=right]:[&_nav]:justify-between [&_.nav-links]:justify-end data-[link-size=medium]:[&_nav_a]:text-sm data-[link-size=medium]:[&_nav_a]:py-1.5 data-[link-size=medium]:[&_nav_a]:px-3 [&_[data-theme-toggle]]:hidden" data-behavior="transparent" data-transparent-position="fixed" data-transparent-bg-initial="dark" data-transparent-text-initial="light" data-transparent-bg-scrolled="dark" data-transparent-text-scrolled="light" data-link-size="medium" data-alignment="right">
+    <nav class="w-full bg-background/95 backdrop-blur-md transition-colors border-b border-border">
+  <div class="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+    <a href="/" data-slot="brand-logo" class="flex shrink-0 items-center gap-3 text-decoration-none">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">R</div>
+      <span class="text-lg font-heading font-bold tracking-tight">Rimba</span></span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-links hidden md:flex md:flex-1 md:items-center md:px-8 gap-1.5 font-medium font-sans">
+      <a href="#pilihan" data-nav-id="link-1" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Film</a>
+      <a href="#suasana" data-nav-id="link-2" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Serial</a>
+      <a href="#kenapa" data-nav-id="link-3" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Dokumenter</a>
+      <a href="#harga" data-nav-id="link-4" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Harga</a>
+      <a href="#harga" data-nav-id="link-5" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Masuk</a>
+      <a href="#harga" data-nav-id="link-6" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Mulai Menonton</a>
+    </div>
+
+    <!-- Right Actions -->
+    <div class="ml-auto flex shrink-0 items-center gap-2">
+      <button type="button" data-interactive-trigger="true" data-theme-toggle="true" aria-label="Toggle theme" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+        <svg class="hidden h-4 w-4 dark:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg class="block h-4 w-4 dark:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" data-interactive-trigger="true" data-action="toggle-mobile-menu" aria-label="Toggle mobile menu" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-background px-4 pt-2 pb-3 space-y-1 font-sans">
+    <a href="#pilihan" data-nav-id="link-1" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Film</a>
+    <a href="#suasana" data-nav-id="link-2" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Serial</a>
+    <a href="#kenapa" data-nav-id="link-3" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Dokumenter</a>
+    <a href="#harga" data-nav-id="link-4" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Harga</a>
+    <a href="#harga" data-nav-id="link-5" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Masuk</a>
+    <a href="#harga" data-nav-id="link-6" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Mulai Menonton</a>
+  </div>
+</nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="hero" class="rb" data-section-key="hero" data-component-type="hero" data-section-id="sec-c28c8bda-b411-4725-85a2-bd136ab5e8a1">
+  <div class="hero-stage" data-shade="bottom">
+    <img class="hero-poster" src="assets/home/gemini-generated-image-1797498487949186.jpg" alt="" fetchpriority="high" decoding="async">
+    <video class="hero-video" src="assets/home/hiker-walking-through-forest-path-56485ec4-1797498487952344.mp4" poster="assets/home/gemini-generated-image-1797498487949186.jpg" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+    <div class="hero-shade hero-shade-bottom"></div>
+    <div class="hero-shade hero-shade-mid"></div>
+    <div class="hero-shade hero-shade-top"></div>
+
+    <div class="scene scene-1 is-on" data-scene="1">
+      <div class="scene-copy">
+        <h1 class="hero-h">
+          <span class="sr-only">Masuk ke dunia lain.</span>
+          <span aria-hidden="true"><span class="w" style="--i:0">Masuk</span> <span class="w" style="--i:1">ke</span> <span class="w" style="--i:2"><em>dunia</em></span> <span class="w" style="--i:3">lain.</span></span>
+        </h1>
+        <p class="hero-sub">
+          <span class="sr-only">Film, serial, dan dokumenter Indonesia dalam satu tempat.</span>
+          <span aria-hidden="true"><span class="w" style="--i:4">Film,</span> <span class="w" style="--i:5">serial,</span> <span class="w" style="--i:6">dan</span> <span class="w" style="--i:7">dokumenter</span> <span class="w" style="--i:8">Indonesia</span> <span class="w" style="--i:9">dalam</span> <span class="w" style="--i:10">satu</span> <span class="w" style="--i:11">tempat.</span></span>
+        </p>
+        <div class="hero-actions w" style="--i:12">
+          <a class="rb-btn rb-btn-primary" href="#harga">Mulai Menonton</a>
+          <a class="rb-btn rb-btn-ghost" href="#pilihan">Lihat Koleksi</a>
+        </div>
+      </div>
+      <div class="scroll-hint w" style="--i:14" aria-hidden="true">
+        <span>Gulir untuk menjelajah</span>
+        <i></i>
+      </div>
+    </div>
+
+    <div class="scene scene-2" data-scene="2" inert>
+      <p class="hero-line">
+        <span class="sr-only">Setiap cerita punya jalannya sendiri.</span>
+        <span aria-hidden="true"><span class="w" style="--i:0">Setiap</span> <span class="w" style="--i:1">cerita</span> <span class="w" style="--i:2">punya</span> <span class="w" style="--i:3">jalannya</span> <span class="w" style="--i:4">sendiri.</span></span>
+      </p>
+    </div>
+
+    <div class="scene scene-3" data-scene="3" inert>
+      <div class="scene-copy">
+        <h2 class="hero-h">
+          <span class="sr-only">Tempat cerita menjadi hidup.</span>
+          <span aria-hidden="true"><span class="w" style="--i:0">Tempat</span> <span class="w" style="--i:1">cerita</span> <span class="w" style="--i:2"><em>menjadi</em></span> <span class="w" style="--i:3"><em>hidup</em>.</span></span>
+        </h2>
+        <div class="hero-actions w" style="--i:5">
+          <a class="rb-btn rb-btn-primary" href="#harga">Mulai Menonton</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="pilihan" class="rb" data-section-key="pilihan" data-component-type="featured" data-section-id="sec-9bec3f54-8dc1-4b41-b38c-e524a11e406a">
+  <div class="rb-wrap rb-pad">
+    <div class="pilihan-head">
+      <p class="rb-eyebrow">Pilihan Minggu Ini</p>
+      <h2 class="rb-h2">Lima judul untuk malam ini.</h2>
+    </div>
+    <div class="pick-grid">
+      <a class="rb-poster pick pick-feature" href="#harga" data-placeholder>
+        <svg class="pick-play" viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>
+        <p class="pick-tag">Unggulan</p>
+        <h3 class="pick-title">Judul Unggulan</h3>
+        <p class="pick-meta"><span>[ISI DATA: tahun]</span><span>[ISI DATA: genre]</span><span>[ISI DATA: durasi]</span></p>
+      </a>
+      <a class="rb-poster pick" href="#harga" data-placeholder>
+        <svg class="pick-play" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>
+        <h3 class="pick-title">Judul Film 2</h3>
+        <p class="pick-meta"><span>[ISI DATA: tahun]</span><span>[ISI DATA: genre]</span><span>[ISI DATA: durasi]</span></p>
+      </a>
+      <a class="rb-poster pick" href="#harga" data-placeholder>
+        <svg class="pick-play" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>
+        <h3 class="pick-title">Judul Film 3</h3>
+        <p class="pick-meta"><span>[ISI DATA: tahun]</span><span>[ISI DATA: genre]</span><span>[ISI DATA: durasi]</span></p>
+      </a>
+      <a class="rb-poster pick" href="#harga" data-placeholder>
+        <svg class="pick-play" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>
+        <h3 class="pick-title">Judul Film 4</h3>
+        <p class="pick-meta"><span>[ISI DATA: tahun]</span><span>[ISI DATA: genre]</span><span>[ISI DATA: durasi]</span></p>
+      </a>
+      <a class="rb-poster pick" href="#harga" data-placeholder>
+        <svg class="pick-play" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>
+        <h3 class="pick-title">Judul Film 5</h3>
+        <p class="pick-meta"><span>[ISI DATA: tahun]</span><span>[ISI DATA: genre]</span><span>[ISI DATA: durasi]</span></p>
+      </a>
+    </div>
+  </div>
+</section>
+    <section id="kenapa" class="rb" data-section-key="kenapa" data-component-type="features" data-section-id="sec-4bc50e08-3431-42a1-a510-5f5bd03d8e8c">
+  <div class="rb-wrap rb-pad">
+    <div class="kenapa-head">
+      <p class="rb-eyebrow">Kenapa Rimba</p>
+      <h2 class="rb-h2">Dibuat untuk yang suka cerita pelan-pelan.</h2>
+    </div>
+
+    <div class="kenapa-row">
+      <div class="kenapa-text">
+        <span class="kenapa-num" aria-hidden="true">01</span>
+        <h3>Dikurasi oleh editor.</h3>
+        <p class="rb-lead">Setiap judul dipilih dan diurutkan oleh tim editor, supaya malam Anda dihabiskan untuk menonton, bukan untuk memilih.</p>
+      </div>
+      <img class="kenapa-img" src="assets/home/gemini-generated-image-1797498487949186.jpg" alt="Seorang pendaki berjalan di jalan setapak hutan pinus yang berkabut" loading="lazy" decoding="async" width="1376" height="768">
+    </div>
+
+    <div class="kenapa-row kenapa-row-rev">
+      <div class="kenapa-mock" aria-hidden="true">
+        <div class="mock-card">
+          <div class="mock-thumb"></div>
+          <div class="mock-body">
+            <p class="mock-title">Judul Film 2</p>
+            <p class="mock-sub">Tersimpan di perangkat</p>
+            <div class="mock-bar"><i></i></div>
+          </div>
+        </div>
+        <p class="mock-note">Siap ditonton tanpa internet</p>
+      </div>
+      <div class="kenapa-text">
+        <span class="kenapa-num" aria-hidden="true">02</span>
+        <h3>Unduh, lalu tonton di mana saja.</h3>
+        <p class="rb-lead">Simpan judul favorit ke perangkat dan tonton tanpa koneksi, di perjalanan atau di tempat yang sinyalnya hilang.</p>
+      </div>
+    </div>
+
+    <div class="kenapa-row">
+      <div class="kenapa-text">
+        <span class="kenapa-num" aria-hidden="true">03</span>
+        <h3>Satu akun, di semua layar.</h3>
+        <p class="rb-lead">Tonton di ponsel, tablet, laptop, atau TV. [ISI DATA: daftar perangkat yang didukung]</p>
+      </div>
+      <img class="kenapa-img" src="assets/home/gemini-generated-image-1-1797498487944167.jpg" alt="Danau berkabut dan gunung berapi saat fajar dilihat dari udara" loading="lazy" decoding="async" width="1376" height="768">
+    </div>
+  </div>
+</section>
+    <section id="suasana" class="rb" data-section-key="suasana" data-component-type="gallery" data-section-id="sec-e6c6fae7-b66a-40dd-871b-d9d260dba8a2">
+  <div class="rb-wrap rb-pad">
+    <div class="suasana-head">
+      <p class="rb-eyebrow">Jelajahi Suasana</p>
+      <h2 class="rb-h2">Pilih rasa yang sedang Anda cari.</h2>
+    </div>
+    <div class="chips" role="group" aria-label="Filter suasana">
+      <button type="button" class="chip" data-mood="semua" aria-pressed="true">Semua</button>
+      <button type="button" class="chip" data-mood="tenang" aria-pressed="false">Tenang</button>
+      <button type="button" class="chip" data-mood="menegangkan" aria-pressed="false">Menegangkan</button>
+      <button type="button" class="chip" data-mood="hangat" aria-pressed="false">Hangat</button>
+      <button type="button" class="chip" data-mood="petualangan" aria-pressed="false">Petualangan</button>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" data-status></p>
+    <ul class="mood-grid">
+      <li class="mood-item" data-mood="tenang"><a class="rb-poster tile" href="#harga" data-placeholder style="--h:0"><span class="tile-mood">Tenang</span><h3>Judul Film 1</h3></a></li>
+      <li class="mood-item" data-mood="menegangkan"><a class="rb-poster tile" href="#harga" data-placeholder style="--h:1"><span class="tile-mood">Menegangkan</span><h3>Judul Film 2</h3></a></li>
+      <li class="mood-item" data-mood="hangat"><a class="rb-poster tile" href="#harga" data-placeholder style="--h:2"><span class="tile-mood">Hangat</span><h3>Judul Film 3</h3></a></li>
+      <li class="mood-item" data-mood="petualangan"><a class="rb-poster tile" href="#harga" data-placeholder style="--h:3"><span class="tile-mood">Petualangan</span><h3>Judul Film 4</h3></a></li>
+      <li class="mood-item" data-mood="tenang"><a class="rb-poster tile" href="#harga" data-placeholder style="--h:1"><span class="tile-mood">Tenang</span><h3>Judul Film 5</h3></a></li>
+      <li class="mood-item" data-mood="menegangkan"><a class="rb-poster tile" href="#harga" data-placeholder style="--h:2"><span class="tile-mood">Menegangkan</span><h3>Judul Film 6</h3></a></li>
+      <li class="mood-item" data-mood="hangat"><a class="rb-poster tile" href="#harga" data-placeholder style="--h:3"><span class="tile-mood">Hangat</span><h3>Judul Film 7</h3></a></li>
+      <li class="mood-item" data-mood="petualangan"><a class="rb-poster tile" href="#harga" data-placeholder style="--h:0"><span class="tile-mood">Petualangan</span><h3>Judul Film 8</h3></a></li>
+    </ul>
+  </div>
+</section>
+    <section id="harga" class="rb" data-section-key="harga" data-component-type="pricing" data-section-id="sec-e04dd052-c68d-4191-bddd-bf8f911ea2f0">
+  <div class="rb-wrap rb-pad">
+    <div class="harga-head">
+      <p class="rb-eyebrow">Harga</p>
+      <h2 class="rb-h2">Dua paket, satu cara menonton.</h2>
+      <p class="rb-lead">Semua paket berisi hal yang sama. Berhenti berlangganan kapan saja.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <h3>Bulanan</h3>
+        <p class="plan-price"><span data-placeholder>Rp [ISI DATA]</span><small>/ bulan</small></p>
+        <p class="plan-note">Fleksibel, bayar per bulan.</p>
+        <ul class="plan-list">
+          <li>Seluruh film, serial, dan dokumenter</li>
+          <li>Pilihan editor setiap minggu</li>
+          <li>Unduh untuk ditonton tanpa internet</li>
+          <li>Tonton di berbagai perangkat</li>
+          <li>Batalkan kapan saja</li>
+        </ul>
+        <a class="rb-btn rb-btn-ghost" href="#">Pilih Bulanan</a>
+      </article>
+      <article class="plan plan-best">
+        <p class="plan-badge">Hemat [ISI DATA]</p>
+        <h3>Tahunan</h3>
+        <p class="plan-price"><span data-placeholder>Rp [ISI DATA]</span><small>/ tahun</small></p>
+        <p class="plan-note">Bayar sekali untuk satu tahun.</p>
+        <ul class="plan-list">
+          <li>Seluruh film, serial, dan dokumenter</li>
+          <li>Pilihan editor setiap minggu</li>
+          <li>Unduh untuk ditonton tanpa internet</li>
+          <li>Tonton di berbagai perangkat</li>
+          <li>Batalkan kapan saja</li>
+        </ul>
+        <a class="rb-btn rb-btn-primary" href="#">Pilih Tahunan</a>
+      </article>
+    </div>
+    <p class="harga-foot">Batalkan kapan saja, tanpa biaya tambahan. [ISI DATA: syarat pembatalan]</p>
+  </div>
+</section>
+    <section id="faq" class="rb" data-section-key="faq" data-component-type="faq" data-section-id="sec-cf4a07f7-02bf-4aab-a99b-47896683f8ca">
+  <div class="rb-wrap rb-pad faq-layout">
+    <div class="faq-head">
+      <p class="rb-eyebrow">Pertanyaan Umum</p>
+      <h2 class="rb-h2">Hal yang sering ditanyakan.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">Bagaimana cara membayar?<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button></h3>
+        <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>[ISI DATA: metode pembayaran yang diterima]</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">Di perangkat apa saya bisa menonton?<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button></h3>
+        <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>[ISI DATA: daftar perangkat yang didukung]</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">Apakah saya bisa menonton tanpa internet?<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button></h3>
+        <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Bisa. Unduh judul yang Anda mau ke perangkat, lalu tonton tanpa koneksi. [ISI DATA: batas jumlah dan masa berlaku unduhan]</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">Bagaimana cara berhenti berlangganan?<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button></h3>
+        <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>Anda bisa berhenti kapan saja. [ISI DATA: langkah pembatalan dan aturan sisa masa langganan]</p></div></div>
+      </div>
+      <div class="faq-item">
+        <h3><button type="button" class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">Apakah tersedia subtitel?<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button></h3>
+        <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>[ISI DATA: bahasa subtitel yang tersedia]</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="penutup" class="rb" data-section-key="penutup" data-component-type="cta" data-section-id="sec-0709ec84-ecc4-45ce-a625-39629f842953">
+  <img class="penutup-bg" src="assets/home/gemini-generated-image-1-1797498487944167.jpg" alt="" loading="lazy" decoding="async">
+  <div class="penutup-shade"></div>
+  <div class="rb-wrap penutup-inner">
+    <h2 class="penutup-h">Cerita berikutnya <em>menunggu</em> Anda.</h2>
+    <a class="rb-btn rb-btn-primary" href="#harga">Mulai Menonton</a>
+  </div>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <footer class="w-full border-t border-white/10 bg-[#0B0F0E] text-[#F4F1EA]"><div class="mx-auto max-w-[1240px] px-5 py-16 sm:px-10 md:py-20"><div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]"><div class="max-w-xs"><a href="#hero" class="text-2xl font-semibold tracking-tight">Rimba</a><p class="mt-4 text-sm leading-relaxed text-[#A9B0AB]">Film, serial, dan dokumenter Indonesia dalam satu tempat.</p></div><nav aria-label="Navigasi"><h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#E3A857]">Jelajahi</h2><ul class="mt-4 space-y-1 text-sm text-[#A9B0AB]"><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#pilihan">Film</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#suasana">Serial</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#kenapa">Dokumenter</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#harga">Harga</a></li></ul></nav><nav aria-label="Bantuan"><h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#E3A857]">Bantuan</h2><ul class="mt-4 space-y-1 text-sm text-[#A9B0AB]"><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#faq">Pertanyaan umum</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#" data-placeholder>Pusat bantuan</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#" data-placeholder>Hubungi kami</a></li></ul></nav><nav aria-label="Legal"><h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#E3A857]">Legal</h2><ul class="mt-4 space-y-1 text-sm text-[#A9B0AB]"><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#" data-placeholder>Syarat dan ketentuan</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#" data-placeholder>Kebijakan privasi</a></li></ul></nav><nav aria-label="Sosial"><h2 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#E3A857]">Ikuti kami</h2><ul class="mt-4 space-y-1 text-sm text-[#A9B0AB]"><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#" data-placeholder>Instagram</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#" data-placeholder>YouTube</a></li><li><a class="inline-flex min-h-[44px] items-center hover:text-[#F4F1EA] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#E3A857]" href="#" data-placeholder>X</a></li></ul></nav></div><p class="mt-14 border-t border-white/10 pt-6 text-xs text-[#A9B0AB]">© Rimba. Seluruh hak dilindungi.</p></div></footer>
+  </div>
+</body>
+</html>

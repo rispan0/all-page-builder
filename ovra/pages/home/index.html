@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - ovra</title>
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(1 0 0);--foreground:oklch(0.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(0.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--muted-foreground:oklch(0.556 0 0);--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--border:oklch(0 0 0 / 7%);--input:oklch(0 0 0 / 7%);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}.dark{--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card:oklch(0.205 0 0);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.205 0 0);--popover-foreground:oklch(0.985 0 0);--muted:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--border:oklch(1 0 0 / 7%);--input:oklch(1 0 0 / 7%);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="light"]{--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="dark"]{--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="relative w-full z-40 bg-background border-b border-border transition-all data-[alignment=right]:[&_nav]:justify-between [&_.nav-links]:justify-end data-[link-size=medium]:[&_nav_a]:text-sm data-[link-size=medium]:[&_nav_a]:py-1.5 data-[link-size=medium]:[&_nav_a]:px-3" data-behavior="static" data-link-size="medium" data-alignment="right">
+    <nav class="hidden" aria-hidden="true"><a href="/" data-slot="brand-logo" class="hidden">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">O</div>
+      <span class="text-lg font-heading font-bold tracking-tight">ovra</span></span>
+    </a><div class="nav-links hidden"></div><div id="mobile-menu" class="hidden"></div><button type="button" data-action="toggle-mobile-menu" class="hidden" aria-label="Menu"></button><button type="button" data-theme-toggle="true" class="hidden" aria-label="Theme"><svg class="hidden dark:block" viewBox="0 0 24 24"></svg><svg class="block dark:hidden" viewBox="0 0 24 24"></svg></button></nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="hero" data-section-key="hero" data-component-type="hero" class="ov" data-section-id="sec-5f7e4118-8976-457d-b7fe-ecb26bfda1d0">
+  <div class="lamp intro-hide" id="L1" data-k="lamp" data-img="a" data-crop="q3" data-pl="1076,259,302" data-pp="318,150,104" role="img" aria-label="Cream Ovra pendant lamp"></div>
+  <div class="lamp intro-hide" id="L4" data-k="lamp" data-img="a" data-crop="q1" data-pl="1220,620,320" data-pp="332,322,112" role="img" aria-label="Coral Ovra pendant lamp"></div>
+  <div class="giant" data-k="giant" data-word="ovra" data-pl="48,424,692" data-pp="16,530,358"></div>
+  <div class="lamp intro-hide" id="L2" data-k="lamp" data-img="a" data-crop="q2" data-pl="877,443,314" data-pp="200,240,128" role="img" aria-label="Cocoa Ovra pendant lamp"></div>
+  <div class="lamp intro-hide" id="L3" data-k="lamp" data-img="a" data-crop="q0" data-pl="768,783,375" data-pp="218,424,172" role="img" aria-label="Apricot Ovra pendant lamp"></div>
+  <div class="price intro-hide" data-k="pt" data-pl="58,505,28" data-pp="20,570,22"><sup>$</sup>249</div>
+  <p class="copy intro-hide" data-k="text" data-pl="190,508,330,17,26" data-pp="20,610,350,15,22">Ovra is a pendant lamp that brings soft, ambient light to any space, with a simple dome form, matte ceramic finish, and a warm, diffused glow.</p>
+  <a class="btn intro-hide" href="#" data-k="btn" data-pl="190,662,178,48,18" data-pp="20,722,156,44,16"><span>Preorder</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+
+  <svg class="logo intro-hide" data-k="logo" data-pl="60,36,24" data-pp="20,22,20" viewBox="0 0 24 22" role="img" aria-label="Ovra"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#21170F"/></svg>
+  <a class="nav intro-hide" href="#" data-k="pt" data-min="12" data-pl="144,34,17" data-pp="64,22,13">Specs</a>
+  <a class="nav intro-hide" href="#" data-k="pt" data-min="12" data-pl="227,34,17" data-pp="112,22,13">About</a>
+  <a class="nav intro-hide" href="#" data-k="pt" data-min="12" data-pl="307,34,17" data-pp="163,22,13">Store</a>
+  <div class="soc intro-hide" data-k="soc" data-pl="1288,38,20">
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect width="20" height="20" rx="5.5" fill="#21170F"/><circle cx="10" cy="10" r="4.2" fill="none" stroke="#F6F1EC" stroke-width="1.8"/><circle cx="15.2" cy="4.8" r="1.2" fill="#F6F1EC"/></svg></a>
+    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path fill="#21170F" d="M23 4.6c-.8.4-1.7.6-2.6.7.9-.6 1.6-1.4 2-2.5-.9.5-1.9.9-2.9 1.1a4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 2.6 3.3a4.5 4.5 0 0 0 1.4 6 4.5 4.5 0 0 1-2-.6c0 2.2 1.5 4 3.6 4.5-.7.2-1.4.2-2 .1.6 1.8 2.2 3.100 4.200 3.100A9 9 0 0 1 1 18.300 12.800 12.800 0 0 0 7.900 20.300c8.300 0 12.900-6.900 12.900-12.900v-.6c.900-.6 1.600-1.400 2.200-2.200z"/></svg></a>
+    <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3.500" fill="#21170F"/><path fill="#F6F1EC" d="M13.600 20v-7.600h2.600l.4-3h-3V7.500c0-.9.300-1.500 1.500-1.500h1.600V3.300c-.3 0-1.200-.1-2.300-.1-2.300 0-3.800 1.400-3.800 3.900v2.300H7.900v3h2.700V20z"/></svg></a>
+  </div>
+</section>
+    <section id="concept" data-section-key="concept" data-component-type="concept" class="ov" data-section-id="sec-73af3c2e-85d0-48af-8de3-8cec30e56d37">
+  <div class="lamp" data-k="lamp" data-img="a" data-crop="q3" data-pl="1175,190,330,14" data-pp="338,110,150,10" aria-hidden="true"></div>
+  <div class="lamp" data-k="lamp" data-img="a" data-crop="q2" data-pl="1425,905,470,18" data-pp="392,800,210,12" aria-hidden="true"></div>
+  <div class="lamp" id="C" data-k="lamp" data-img="b" data-crop="b" data-pl="455,576,550" data-pp="225,372,300" role="img" aria-label="Ovra apricot dome lamp, tilted"></div>
+  <div class="copy" data-k="text" data-pl="822,199,372,17,27" data-pp="20,410,350,14,21"><p>The project explores a pendant lamp that distills light to its essentials, finding a balance between form, material, and atmosphere.</p><p>The dome is inspired by a timeless silhouette, reinterpreted for modern spaces with a matte ceramic finish and a soft, uniform glow from an opal diffuser.</p></div>
+  <div class="giant" data-k="giant" data-word="concept" data-pl="36,756,1022" data-pp="12,790,366"></div>
+
+  <svg class="logo" data-k="logo" data-pl="60,36,24" data-pp="20,22,20" viewBox="0 0 24 22" role="img" aria-label="Ovra"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#21170F"/></svg>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="144,34,17" data-pp="64,22,13">Specs</a>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="227,34,17" data-pp="112,22,13">About</a>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="307,34,17" data-pp="163,22,13">Store</a>
+  <div class="soc" data-k="soc" data-pl="1288,38,20">
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect width="20" height="20" rx="5.5" fill="#21170F"/><circle cx="10" cy="10" r="4.2" fill="none" stroke="#F6F1EC" stroke-width="1.8"/><circle cx="15.2" cy="4.8" r="1.2" fill="#F6F1EC"/></svg></a>
+    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path fill="#21170F" d="M23 4.6c-.8.4-1.7.6-2.6.7.9-.6 1.6-1.4 2-2.5-.9.5-1.9.9-2.9 1.1a4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 2.6 3.3a4.5 4.5 0 0 0 1.4 6 4.5 4.5 0 0 1-2-.6c0 2.2 1.5 4 3.6 4.5-.7.2-1.4.2-2 .1.6 1.8 2.2 3.1 4.2 3.1A9 9 0 0 1 1 18.3 12.8 12.8 0 0 0 7.9 20.3c8.3 0 12.9-6.9 12.9-12.9v-.6c.9-.6 1.6-1.4 2.2-2.2z"/></svg></a>
+    <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3.5" fill="#21170F"/><path fill="#F6F1EC" d="M13.6 20v-7.6h2.6l.4-3h-3V7.5c0-.9.3-1.5 1.5-1.5h1.6V3.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.7V20z"/></svg></a>
+  </div>
+</section>
+    <section id="exploded" data-section-key="exploded" data-component-type="exploded" class="ov" data-section-id="sec-c98536ab-ac58-4949-a09e-bfe921742873">
+  <p class="copy" data-k="text" data-pl="133,175,420,18,27" data-pp="20,452,350,14,21">Ovra is built for lasting, everyday use, with an efficient LED light engine, a high-transmission opal diffuser, and a simple, serviceable design that comes apart with ease.</p>
+  <a class="btn" href="#" data-k="btn" data-pl="133,355,182,48,18" data-pp="20,560,156,44,15"><span>Preorder</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  <div class="specs-label" data-k="pt" data-pl="55,540,18" data-pp="20,642,15">Specs</div>
+  <p class="bullet" data-k="text" data-pl="147,540,170,16,24" data-pp="34,672,100,12,17">24W integrated<br>LED (2300 lm)</p>
+  <p class="bullet" data-k="text" data-pl="333,540,170,16,24" data-pp="154,672,100,12,17">2700K warm white<br>(CRI 90)</p>
+  <p class="bullet" data-k="text" data-pl="538,540,170,16,24" data-pp="274,672,100,12,17">Dimmable<br>(triac / 0–10V)</p>
+  <p class="bullet" data-k="text" data-pl="147,652,170,16,24" data-pp="34,740,100,12,17">12" (300 mm)<br>diameter</p>
+  <p class="bullet" data-k="text" data-pl="333,652,170,16,24" data-pp="154,740,100,12,17">Matte ceramic<br>shade</p>
+  <p class="bullet" data-k="text" data-pl="538,652,170,16,24" data-pp="274,740,100,12,17">10 ft (3 m)<br>fabric cord</p>
+  <div class="lamp" id="X" data-k="lamp" data-img="c" data-crop="c" data-pl="997,790,447" data-pp="250,428,196" role="img" aria-label="Exploded view of the Ovra lamp: shade, screws, LED ring, opal diffuser and ceiling canopy"></div>
+
+  <svg class="logo" data-k="logo" data-pl="60,36,24" data-pp="20,22,20" viewBox="0 0 24 22" role="img" aria-label="Ovra"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#21170F"/></svg>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="144,34,17" data-pp="64,22,13">Specs</a>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="227,34,17" data-pp="112,22,13">About</a>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="307,34,17" data-pp="163,22,13">Store</a>
+  <div class="soc" data-k="soc" data-pl="1288,38,20">
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect width="20" height="20" rx="5.5" fill="#21170F"/><circle cx="10" cy="10" r="4.2" fill="none" stroke="#F6F1EC" stroke-width="1.8"/><circle cx="15.2" cy="4.8" r="1.2" fill="#F6F1EC"/></svg></a>
+    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path fill="#21170F" d="M23 4.6c-.8.4-1.7.6-2.6.7.9-.6 1.6-1.4 2-2.5-.9.5-1.9.9-2.9 1.1a4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 2.6 3.3a4.5 4.5 0 0 0 1.4 6 4.5 4.5 0 0 1-2-.6c0 2.2 1.5 4 3.6 4.5-.7.2-1.4.2-2 .1.6 1.8 2.2 3.1 4.2 3.1A9 9 0 0 1 1 18.3 12.8 12.8 0 0 0 7.9 20.3c8.3 0 12.9-6.9 12.9-12.9v-.6c.9-.6 1.6-1.4 2.2-2.2z"/></svg></a>
+    <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3.5" fill="#21170F"/><path fill="#F6F1EC" d="M13.6 20v-7.6h2.6l.4-3h-3V7.5c0-.9.3-1.5 1.5-1.5h1.6V3.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.7V20z"/></svg></a>
+  </div>
+</section>
+    <section id="preorder" data-section-key="preorder" data-component-type="preorder" class="ov" data-section-id="sec-75b951b9-7646-40f6-a250-a9b8a6daa36a">
+  <h2 class="head" data-k="pt" data-pl="108,128,46" data-pp="20,440,27">Preorder now for $<span class="tick">249</span></h2>
+  <a class="btn" href="#" data-k="btn" data-pl="109,222,172,48,18" data-pp="20,492,156,44,15"><span>Preorder</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+  <div class="line-art" data-k="art" data-pl="909,330,306" data-pp="292,380,170" aria-hidden="true"><svg viewBox="0 0 306 300" fill="none" stroke="#21170F" stroke-linecap="round" stroke-linejoin="round"><path d="M151 -1V88M155 -1V88"/><path d="M145 88h16l2 12h-20Z"/><path d="M6 262C6 170 70 100 153 100C236 100 300 170 300 262"/><ellipse cx="153" cy="264" rx="149" ry="30"/><ellipse cx="153" cy="268" rx="138" ry="24"/></svg></div>
+  <div class="line-art" data-k="art" data-pl="1202,234,228" data-pp="226,205,90" aria-hidden="true"><svg viewBox="0 0 306 300" fill="none" stroke="#21170F" stroke-linecap="round" stroke-linejoin="round"><path d="M151 -1V88M155 -1V88"/><path d="M145 88h16l2 12h-20Z"/><path d="M6 262C6 170 70 100 153 100C236 100 300 170 300 262"/><ellipse cx="153" cy="264" rx="149" ry="30"/><ellipse cx="153" cy="268" rx="138" ry="24"/></svg></div>
+  <div class="giant" data-k="giant" data-word="preorder" data-pl="44,700,1024" data-pp="12,700,366"></div>
+
+  <svg class="logo" data-k="logo" data-pl="60,36,24" data-pp="20,22,20" viewBox="0 0 24 22" role="img" aria-label="Ovra"><path d="M12 0 24 10H0Z M12 9 24 19H0Z" fill="#21170F"/></svg>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="144,34,17" data-pp="64,22,13">Specs</a>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="227,34,17" data-pp="112,22,13">About</a>
+  <a class="nav" href="#" data-k="pt" data-min="12" data-pl="307,34,17" data-pp="163,22,13">Store</a>
+  <div class="soc" data-k="soc" data-pl="1288,38,20">
+    <a href="#" aria-label="Instagram"><svg viewBox="0 0 20 20"><rect width="20" height="20" rx="5.5" fill="#21170F"/><circle cx="10" cy="10" r="4.2" fill="none" stroke="#F6F1EC" stroke-width="1.8"/><circle cx="15.2" cy="4.8" r="1.2" fill="#F6F1EC"/></svg></a>
+    <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path fill="#21170F" d="M23 4.6c-.8.4-1.7.6-2.6.7.9-.6 1.6-1.4 2-2.5-.9.5-1.9.9-2.9 1.1a4.5 4.5 0 0 0-7.7 4.1A12.8 12.8 0 0 1 2.6 3.3a4.5 4.5 0 0 0 1.4 6 4.5 4.5 0 0 1-2-.6c0 2.2 1.5 4 3.6 4.5-.7.2-1.4.2-2 .1.6 1.8 2.2 3.1 4.2 3.1A9 9 0 0 1 1 18.3 12.8 12.8 0 0 0 7.9 20.3c8.3 0 12.9-6.9 12.9-12.9v-.6c.9-.6 1.6-1.4 2.2-2.2z"/></svg></a>
+    <a href="#" aria-label="Facebook"><svg viewBox="0 0 20 20"><rect width="20" height="20" rx="3.5" fill="#21170F"/><path fill="#F6F1EC" d="M13.6 20v-7.6h2.6l.4-3h-3V7.5c0-.9.3-1.5 1.5-1.5h1.6V3.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.7V20z"/></svg></a>
+  </div>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <footer class="hidden" aria-hidden="true"></footer>
+  </div>
+</body>
+</html>

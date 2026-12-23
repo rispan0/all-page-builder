@@ -1,0 +1,45 @@
+<section id="hero" data-section-key="hero" data-component-type="hero" class="hero overflow-hidden bg-muted">
+  <div class="mx-auto max-w-6xl px-6 pb-16 pt-16 text-center md:pb-24 md:pt-24">
+    <p class="mx-auto w-fit rounded-full border border-border bg-background px-4 py-1.5 text-sm text-muted-foreground">Mockup kaos langsung di browser</p>
+    <h1 class="mx-auto mt-6 max-w-[14ch] text-balance text-[clamp(3rem,9vw,6.5rem)] font-semibold leading-[1] tracking-[-0.035em] text-foreground">Lihat kaosmu jadi sebelum dijahit.</h1>
+    <p class="mx-auto mt-6 max-w-[52ch] text-lg text-muted-foreground">Taruh desain di pola jahit 2D, dan kaos 3D di sebelahnya ikut berubah saat itu juga.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="#harga" class="rounded-full bg-primary px-7 py-3.5 font-medium text-primary-foreground">Coba gratis</a>
+      <a href="#langkah" class="rounded-full border border-border bg-background px-7 py-3.5 font-medium text-foreground">Lihat cara kerjanya</a>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-6xl px-4 pb-20 md:px-6 md:pb-28">
+    <div class="hero-frame mx-auto overflow-hidden rounded-[24px] border border-border shadow-[0_30px_80px_-30px_rgba(0,0,0,0.35)]">
+      <div class="hero-bar flex items-center gap-3 px-4 py-3">
+        <span class="flex gap-1.5" aria-hidden="true"><i class="hero-dot"></i><i class="hero-dot"></i><i class="hero-dot"></i></span>
+        <span class="hero-url flex-1 rounded-full px-4 py-1 text-center text-xs">kaoslab.app/editor</span>
+      </div>
+      <div class="hero-editor grid md:grid-cols-[1fr_1.15fr]">
+        <div class="hero-pane hero-pane-2d p-5 md:p-6">
+          <p class="hero-label">Pola jahit · 6 panel</p>
+          <svg viewBox="0 0 300 260" class="mt-3 w-full" role="img" aria-label="Pola jahit kaos: depan, belakang, dua lengan, dan kerah">
+            <g class="hero-piece">
+              <path d="M20 40 Q50 52 80 40 L80 150 L20 150 Z" />
+              <path d="M110 40 Q140 62 170 40 L170 150 L110 150 Z" />
+              <path d="M200 40 Q230 52 260 40 L260 150 L200 150 Z" />
+            </g>
+            <g class="hero-art"><circle cx="50" cy="90" r="16"/><path d="M42 90 l6 7 l12 -14" /></g>
+            <path class="hero-center" d="M50 40 V150 M140 40 V150 M230 40 V150" />
+            <g class="hero-piece"><path d="M30 175 Q70 160 110 175 L104 230 L36 230 Z"/><path d="M190 175 Q230 160 270 175 L264 230 L196 230 Z"/></g>
+          </svg>
+        </div>
+        <div class="hero-pane hero-pane-3d relative flex items-center justify-center p-5 md:p-6">
+          <p class="hero-label absolute left-5 top-5 md:left-6 md:top-6">Pratinjau 3D</p>
+          <svg viewBox="0 0 160 150" class="hero-shirt w-full max-w-[340px]" role="img" aria-label="Kaos 3D berputar pelan">
+            <path class="hero-hanger" d="M80 6 v10 M80 16 L30 38 M80 16 L130 38" />
+            <path class="hero-cloth" d="M35 30 L58 20 Q80 38 102 20 L125 30 L148 60 L124 72 L118 60 L118 140 L42 140 L42 60 L36 72 L12 60 Z" />
+            <circle class="hero-print" cx="80" cy="82" r="16" />
+            <path class="hero-check" d="M72 82 l6 7 l12 -14" />
+          </svg>
+          <span class="hero-live absolute bottom-5 left-5 rounded-full px-3 py-1 text-xs md:bottom-6 md:left-6">Live preview</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

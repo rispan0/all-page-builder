@@ -1,0 +1,114 @@
+{
+  "id": "proj-1797493981215",
+  "name": "Rimba",
+  "slug": "nature",
+  "logo": null,
+  "palette": "slate-neutral",
+  "typeface": "geist",
+  "created_at": "2026-12-17T07:53:01.215231800+00:00",
+  "updated_at": "2026-12-17T09:09:20.532056900+00:00",
+  "layout": {
+    "id": "lay-1797493981215",
+    "link_size": "medium",
+    "show_theme_toggle": false,
+    "nav_alignment": "right",
+    "navbar_behavior": "transparent",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": "[{\"id\":\"link-1\",\"label\":\"Film\",\"url\":\"#pilihan\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-2\",\"label\":\"Serial\",\"url\":\"#suasana\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-3\",\"label\":\"Dokumenter\",\"url\":\"#kenapa\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-4\",\"label\":\"Harga\",\"url\":\"#harga\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-5\",\"label\":\"Masuk\",\"url\":\"#harga\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-6\",\"label\":\"Mulai Menonton\",\"url\":\"#harga\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0}]",
+    "transparent_json": "{\"position\":\"fixed\",\"bgInitial\":\"dark\",\"textInitial\":\"light\",\"bgScrolled\":\"dark\",\"textScrolled\":\"light\"}",
+    "created_at": "2026-12-17T07:53:01.215231800+00:00",
+    "updated_at": "2026-12-18T06:51:10.556541300+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1797493981215",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-17T07:53:01.215231800+00:00",
+      "updated_at": "2026-12-17T07:53:01.215231800+00:00",
+      "sections": [
+        {
+          "id": "sec-c28c8bda-b411-4725-85a2-bd136ab5e8a1",
+          "section_key": "hero",
+          "component_type": "custom",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/hero.html",
+          "props_json": null,
+          "created_at": "2026-12-17T09:09:21.770238+00:00",
+          "updated_at": "2026-12-17T09:16:33.495281800+00:00"
+        },
+        {
+          "id": "sec-9bec3f54-8dc1-4b41-b38c-e524a11e406a",
+          "section_key": "pilihan",
+          "component_type": "custom",
+          "position": 1,
+          "is_visible": true,
+          "file_path": "pages/home/sections/pilihan.html",
+          "props_json": null,
+          "created_at": "2026-12-17T09:09:22.667357200+00:00",
+          "updated_at": "2026-12-17T09:16:33.495281800+00:00"
+        },
+        {
+          "id": "sec-4bc50e08-3431-42a1-a510-5f5bd03d8e8c",
+          "section_key": "kenapa",
+          "component_type": "custom",
+          "position": 2,
+          "is_visible": true,
+          "file_path": "pages/home/sections/kenapa.html",
+          "props_json": null,
+          "created_at": "2026-12-17T09:09:23.915717100+00:00",
+          "updated_at": "2026-12-17T09:16:33.495281800+00:00"
+        },
+        {
+          "id": "sec-e6c6fae7-b66a-40dd-871b-d9d260dba8a2",
+          "section_key": "suasana",
+          "component_type": "custom",
+          "position": 3,
+          "is_visible": true,
+          "file_path": "pages/home/sections/suasana.html",
+          "props_json": null,
+          "created_at": "2026-12-17T09:09:24.236061900+00:00",
+          "updated_at": "2026-12-17T09:16:33.495281800+00:00"
+        },
+        {
+          "id": "sec-e04dd052-c68d-4191-bddd-bf8f911ea2f0",
+          "section_key": "harga",
+          "component_type": "custom",
+          "position": 4,
+          "is_visible": true,
+          "file_path": "pages/home/sections/harga.html",
+          "props_json": null,
+          "created_at": "2026-12-17T09:09:24.585364300+00:00",
+          "updated_at": "2026-12-17T09:16:33.495281800+00:00"
+        },
+        {
+          "id": "sec-cf4a07f7-02bf-4aab-a99b-47896683f8ca",
+          "section_key": "faq",
+          "component_type": "custom",
+          "position": 5,
+          "is_visible": true,
+          "file_path": "pages/home/sections/faq.html",
+          "props_json": null,
+          "created_at": "2026-12-17T09:09:24.901399900+00:00",
+          "updated_at": "2026-12-17T09:16:33.495281800+00:00"
+        },
+        {
+          "id": "sec-0709ec84-ecc4-45ce-a625-39629f842953",
+          "section_key": "penutup",
+          "component_type": "custom",
+          "position": 6,
+          "is_visible": true,
+          "file_path": "pages/home/sections/penutup.html",
+          "props_json": null,
+          "created_at": "2026-12-17T09:09:25.222860600+00:00",
+          "updated_at": "2026-12-17T09:16:33.495281800+00:00"
+        }
+      ]
+    }
+  ]
+}

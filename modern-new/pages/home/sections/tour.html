@@ -1,0 +1,48 @@
+<section id="tour" data-section-key="tour" data-component-type="hero">
+  <div class="ml">
+    <img class="fallback" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261217_031404_7f5b8a52-bf50-4e38-9ff1-fecc4f71cabc.b9c161cbffcf8545fdff69a005b51b71f0061ea1f5561c792bbd6bff6edba300.png&amp;w=1920&amp;q=86" alt="Isometric model of the Maison Levain bakery with the roof off" crossorigin="anonymous">
+    <canvas class="scene" role="img" aria-label="Interactive view of the Maison Levain bakery"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="pins"></div>
+
+    <button type="button" class="logo d">Maison Levain</button>
+    <div class="tabs card" role="group" aria-label="View">
+      <button type="button" class="l" data-tab="1" aria-pressed="true">3D view</button>
+      <button type="button" class="l" data-tab="walk" aria-pressed="false">Walk</button>
+      <button type="button" class="l" data-tab="0" aria-pressed="false">Plan</button>
+    </div>
+    <button type="button" class="boxbtn l" aria-expanded="false"><span>Your box</span><span class="badge">0</span></button>
+
+    <div class="head" aria-live="polite">
+      <h1 class="d">The bakery</h1>
+      <p>Roof off, ovens on. Flip a switch, or pick a room and walk in.</p>
+    </div>
+
+    <div class="switches card">
+      <button type="button" role="switch" aria-checked="true" data-sw="lights"><span>Lights</span><i></i></button>
+      <button type="button" role="switch" aria-checked="true" data-sw="ovens"><span>Ovens</span><i></i></button>
+      <button type="button" role="switch" aria-checked="true" data-sw="lamps"><span>Street lamps</span><i></i></button>
+      <button type="button" role="switch" aria-checked="true" data-sw="bread"><span>Fresh bread</span><i></i></button>
+      <button type="button" role="switch" aria-checked="true" data-sw="door"><span>Front door</span><i></i></button>
+    </div>
+
+    <div class="chips card" role="group" aria-label="Rooms">
+      <button type="button" class="l" data-go="2">Front door</button>
+      <button type="button" class="l" data-go="3">Counter</button>
+      <button type="button" class="l" data-go="4">Window seat</button>
+      <button type="button" class="l" data-go="5">Dough room</button>
+      <button type="button" class="l" data-go="6">Ovens</button>
+    </div>
+
+    <div class="hint" hidden><kbd>WASD</kbd><span>to walk. Drag to look around.</span></div>
+
+    <button type="button" class="mini" aria-label="Open the plan">
+      <img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261217_031553_d9444395-c390-43ae-986b-1cf9208aca57.png&amp;w=900&amp;q=86" alt="Floor plan of the bakery">
+      <svg viewBox="0 0 300 200" aria-hidden="true"><g class="you"><path d="M0 0 L-26 -46 A53 53 0 0 1 26 -46Z" fill="#FBF4E2" fill-opacity=".78"></path><circle r="8.5" fill="#5A3418" stroke="#FBF4E2" stroke-width="3.5"></circle></g></svg>
+    </button>
+
+    <div class="panel" hidden></div>
+
+    <div class="loader" aria-hidden="true"><span class="d">Maison Levain</span></div>
+  </div>
+</section>

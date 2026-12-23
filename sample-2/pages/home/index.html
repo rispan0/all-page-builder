@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Cincin Manis</title>
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(0.99 0.006 195);--foreground:oklch(0.2 0.02 200);--card:oklch(1 0 0);--card-foreground:oklch(0.2 0.02 200);--popover:oklch(1 0 0);--popover-foreground:oklch(0.2 0.02 200);--muted:oklch(0.96 0.016 195);--muted-foreground:oklch(0.5 0.03 198);--primary:oklch(0.55 0.12 195);--primary-foreground:oklch(0.99 0.006 195);--secondary:oklch(0.93 0.035 195);--secondary-foreground:oklch(0.3 0.06 195);--accent:oklch(0.93 0.035 195);--accent-foreground:oklch(0.3 0.06 195);--border:oklch(0 0 0 / 8%);--input:oklch(0 0 0 / 8%);--ring:oklch(0.55 0.12 195);--brand-primary:oklch(0.55 0.12 195);}.dark{--background:oklch(0.17 0.018 198);--foreground:oklch(0.96 0.01 195);--card:oklch(0.22 0.02 198);--card-foreground:oklch(0.96 0.01 195);--popover:oklch(0.22 0.02 198);--popover-foreground:oklch(0.96 0.01 195);--muted:oklch(0.26 0.022 198);--muted-foreground:oklch(0.72 0.025 195);--primary:oklch(0.7 0.13 195);--primary-foreground:oklch(0.16 0.03 195);--secondary:oklch(0.29 0.035 195);--secondary-foreground:oklch(0.9 0.04 195);--accent:oklch(0.29 0.035 195);--accent-foreground:oklch(0.9 0.04 195);--border:oklch(1 0 0 / 8%);--input:oklch(1 0 0 / 8%);--ring:oklch(0.7 0.13 195);--brand-primary:oklch(0.55 0.12 195);}[data-bg-mode="light"]{--primary:oklch(0.55 0.12 195);--primary-foreground:oklch(0.99 0.006 195);--secondary:oklch(0.93 0.035 195);--secondary-foreground:oklch(0.3 0.06 195);--accent:oklch(0.93 0.035 195);--accent-foreground:oklch(0.3 0.06 195);--ring:oklch(0.55 0.12 195);--brand-primary:oklch(0.55 0.12 195);}[data-bg-mode="dark"]{--primary:oklch(0.7 0.13 195);--primary-foreground:oklch(0.16 0.03 195);--secondary:oklch(0.29 0.035 195);--secondary-foreground:oklch(0.9 0.04 195);--accent:oklch(0.29 0.035 195);--accent-foreground:oklch(0.9 0.04 195);--ring:oklch(0.7 0.13 195);--brand-primary:oklch(0.55 0.12 195);}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&amp;family=Inter+Tight:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border transition-all data-[alignment=right]:[&_nav]:justify-between [&_.nav-links]:justify-end data-[link-size=medium]:[&_nav_a]:text-sm data-[link-size=medium]:[&_nav_a]:py-1.5 data-[link-size=medium]:[&_nav_a]:px-3" data-behavior="sticky" data-link-size="medium" data-alignment="right">
+    <nav class="relative z-50 bg-background text-foreground"><div class="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 py-4 md:px-8"><a data-slot="brand-logo" href="#scrub" class="flex items-center gap-2 text-base font-medium tracking-tight">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">C</div>
+      <span class="text-lg font-heading font-bold tracking-tight">Cincin Manis</span></span>
+    </a><div class="nav-links hidden items-center gap-1 md:flex">
+      <a href="#biji" data-nav-id="link-1" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Varian</a>
+      <a href="#menu" data-nav-id="link-2" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Teman donat</a>
+      <a href="#cerita" data-nav-id="link-3" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Cerita</a>
+      <a href="#lokasi" data-nav-id="link-4" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Lokasi</a>
+    </div><div class="flex items-center gap-2"><button data-theme-toggle="true" type="button" aria-label="Ganti tema" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border"><svg class="hidden dark:block" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="block dark:hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button><a href="https://wa.me/62XXXXXXXXXX?text=Halo%20Sangrai%20%26%20Seduh%2C%20saya%20mau%20pesan" data-placeholder class="inline-flex h-10 items-center rounded-full bg-foreground px-5 text-sm font-medium text-background">Pesan</a><button data-action="toggle-mobile-menu" type="button" aria-label="Buka menu" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border md:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button></div></div><div id="mobile-menu" class="hidden border-t border-border px-4 pb-4 md:hidden">
+    <a href="#biji" data-nav-id="link-1" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Varian</a>
+    <a href="#menu" data-nav-id="link-2" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Teman donat</a>
+    <a href="#cerita" data-nav-id="link-3" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Cerita</a>
+    <a href="#lokasi" data-nav-id="link-4" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Lokasi</a>
+  </div></nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="scrub" data-section-key="scrub" data-component-type="hero" data-section-id="sec-1d88cc67-77ca-4955-83d6-05d92e31d088">
+  <div class="sc-stage">
+    <video class="sc-video" muted playsinline preload="metadata" disablepictureinpicture src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/45567745-d826-44a2-a5ce-7ef670944e60.mp4"></video>
+    <div class="sc-veil"></div>
+    <div class="sc-grain"></div>
+    <i class="sc-meter"></i>
+
+    <div class="sc-panels">
+      <div class="sc-panel" data-panel>
+        <p class="sc-eyebrow">Toko donat <span>&middot;</span> Bandung</p>
+        <h1 class="sc-h">Digoreng pukul lima.<br />Hangat pukul tujuh.</h1>
+        <p class="sc-sub">Tiga varian, satu penggorengan, dan adonan kentang yang sudah siap sebelum matahari terbit.</p>
+        <div class="sc-cta"><a class="sc-pill" href="#biji">Lihat varian</a></div>
+      </div>
+      <div class="sc-panel" data-panel>
+        <p class="sc-eyebrow">Adonan kentang</p>
+        <h2 class="sc-h">Empuk sampai gigitan terakhir.</h2>
+        <p class="sc-sub">Kami membuat adonan setiap hari, tanpa pengawet, lalu menggorengnya sedikit demi sedikit.</p>
+        <div class="sc-cta"><a class="sc-pill" href="#cerita">Baca ceritanya</a></div>
+      </div>
+      <div class="sc-panel" data-panel>
+        <p class="sc-eyebrow">Di meja kamu</p>
+        <h2 class="sc-h">Satu box,<br />enam cincin manis.</h2>
+        <p class="sc-sub">Box isi 6 dikemas hangat, siap dibawa ke kantor atau rumah.</p>
+        <div class="sc-cta"><a class="sc-pill" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Cincin%20Manis%2C%20saya%20mau%20pesan%20box%20isi%206" data-placeholder>Pesan via WhatsApp</a></div>
+      </div>
+    </div>
+
+    <div class="sc-boot" aria-hidden="true">
+      <div class="sc-bar"><i></i></div>
+      <p>LOADING 0%</p>
+    </div>
+  </div>
+</section>
+    <section id="biji" data-section-key="biji" data-component-type="product-rail" class="bg-background text-foreground py-16 md:py-28" data-section-id="sec-82d8fb00-e118-4e5a-961b-193b818c0010">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Donat satuan</p>
+        <h2 class="mt-4 max-w-[14ch] text-[clamp(40px,6.4vw,92px)] font-medium leading-[0.98] tracking-[-0.035em] [text-wrap:balance]">Tiga varian, satu adonan.</h2>
+      </div>
+      <p class="max-w-[42ch] text-base leading-relaxed text-muted-foreground">Digoreng setiap pagi di Bandung. Beli satuan di toko, atau gabungkan dalam box isi 6 untuk dibawa pulang.</p>
+    </div>
+  </div>
+  <div class="bj-rail mt-12 md:mt-16">
+    <article class="bj-card">
+      <div class="bj-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto donat gula halus" /></div>
+      <p class="mt-5 text-xs uppercase tracking-[0.1em] text-muted-foreground">Klasik</p>
+      <h3 class="mt-1 text-2xl font-medium tracking-[-0.02em]">Gula Halus</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Dibalut gula halus tipis. Manis lembut, cocok untuk yang baru mencoba.</p>
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <span class="text-lg font-medium">Rp 6.000</span>
+        <a class="bj-btn" href="https://wa.me/62XXXXXXXXXX?text=Halo%2C%20saya%20mau%20pesan%20donat%20Gula%20Halus" data-placeholder>Pesan</a>
+      </div>
+    </article>
+    <article class="bj-card bj-card--pick">
+      <div class="bj-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto donat cokelat" /><span class="bj-tag">Pilihan kami</span></div>
+      <p class="mt-5 text-xs uppercase tracking-[0.1em] text-muted-foreground">Favorit</p>
+      <h3 class="mt-1 text-2xl font-medium tracking-[-0.02em]">Cokelat</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Glaze cokelat pekat di atas adonan yang masih hangat.</p>
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <span class="text-lg font-medium">Rp 8.000</span>
+        <a class="bj-btn" href="https://wa.me/62XXXXXXXXXX?text=Halo%2C%20saya%20mau%20pesan%20donat%20Cokelat" data-placeholder>Pesan</a>
+      </div>
+    </article>
+    <article class="bj-card">
+      <div class="bj-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto donat glaze matcha" /></div>
+      <p class="mt-5 text-xs uppercase tracking-[0.1em] text-muted-foreground">Spesial</p>
+      <h3 class="mt-1 text-2xl font-medium tracking-[-0.02em]">Glaze Matcha</h3>
+      <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Glaze teh hijau dengan rasa sedikit pahit yang menyeimbangkan manisnya.</p>
+      <div class="mt-5 flex items-center justify-between gap-3">
+        <span class="text-lg font-medium">Rp 10.000</span>
+        <a class="bj-btn" href="https://wa.me/62XXXXXXXXXX?text=Halo%2C%20saya%20mau%20pesan%20donat%20Glaze%20Matcha" data-placeholder>Pesan</a>
+      </div>
+    </article>
+  </div>
+</section>
+    <section id="pernyataan" data-section-key="pernyataan" data-component-type="statement" class="bg-foreground text-background py-24 md:py-40" data-section-id="sec-9d7382fc-13fd-471e-98a8-5c4fe10f7410">
+  <div class="mx-auto max-w-[1100px] px-4 md:px-8">
+    <p class="text-xs uppercase tracking-[0.14em] opacity-60">Prinsip kami</p>
+    <p class="mt-8 max-w-[18ch] text-[clamp(38px,6.6vw,88px)] font-medium leading-[1.02] tracking-[-0.035em] [text-wrap:balance]">Donat terbaik digoreng pagi ini, bukan kemarin.</p>
+  </div>
+</section>
+    <section id="seduh" data-section-key="seduh" data-component-type="steps" class="bg-background text-foreground py-16 md:py-28" data-section-id="sec-c669545f-5fa3-41cd-8e4d-e68d1b8e5b97">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Dari dapur kami</p>
+    <h2 class="mt-4 max-w-[16ch] text-[clamp(38px,5.8vw,84px)] font-medium leading-[1] tracking-[-0.035em] [text-wrap:balance]">Empat langkah dari adonan ke gigitan.</h2>
+    <ol class="sd-list mt-14 md:mt-20">
+      <li class="sd-step">
+        <span class="sd-num" aria-hidden="true">01</span>
+        <h3 class="text-xl font-medium tracking-[-0.015em]">Adonan kentang diistirahatkan</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Kentang membuat adonan lebih lembut dan lebih lama empuk. Tanpa pengawet.</p>
+      </li>
+      <li class="sd-step">
+        <span class="sd-num" aria-hidden="true">02</span>
+        <h3 class="text-xl font-medium tracking-[-0.015em]">Digoreng pagi hari</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Sedikit demi sedikit, supaya setiap donat matang merata dan tidak berminyak.</p>
+      </li>
+      <li class="sd-step">
+        <span class="sd-num" aria-hidden="true">03</span>
+        <h3 class="text-xl font-medium tracking-[-0.015em]">Topping saat masih hangat</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Gula, cokelat dan matcha menempel paling baik pada donat yang baru diangkat.</p>
+      </li>
+      <li class="sd-step">
+        <span class="sd-num" aria-hidden="true">04</span>
+        <h3 class="text-xl font-medium tracking-[-0.015em]">Dikemas dan dinikmati hari ini</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted-foreground">Donat paling enak di hari yang sama. Simpan di suhu ruang dan jangan ditutup rapat saat masih hangat.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+    <section id="angka" data-section-key="angka" data-component-type="stats" class="bg-muted text-foreground py-16 md:py-24" data-section-id="sec-be7dd259-fdd1-4801-988b-84ac3199c8a1">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <dl class="ag-grid">
+      <div class="ag-cell">
+        <dt class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Penggorengan mulai</dt>
+        <dd class="ag-num">05.00</dd>
+      </div>
+      <div class="ag-cell">
+        <dt class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Varian utama</dt>
+        <dd class="ag-num">3</dd>
+      </div>
+      <div class="ag-cell">
+        <dt class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Isi tiap box</dt>
+        <dd class="ag-num">6</dd>
+      </div>
+      <div class="ag-cell">
+        <dt class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Donat mulai dari</dt>
+        <dd class="ag-num">6rb</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+    <section id="menu" data-section-key="menu" data-component-type="price-table" class="bg-background text-foreground py-16 md:py-28" data-section-id="sec-a31b9c29-7749-4313-a93b-c4a88759eb61">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <div class="mn-wrap">
+      <div class="mn-head">
+        <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Teman donat</p>
+        <h2 class="mt-4 max-w-[10ch] text-[clamp(40px,6vw,88px)] font-medium leading-[0.98] tracking-[-0.035em] [text-wrap:balance]">Sesuatu untuk diminum.</h2>
+        <p class="mt-6 max-w-[34ch] text-base leading-relaxed text-muted-foreground">Minuman sederhana yang pas dipasangkan dengan donat hangat. Buka setiap hari pukul 08.00 sampai 21.00.</p>
+      </div>
+      <ul class="mn-list" data-placeholder>
+        <li class="mn-row"><div><h3 class="mn-name">Kopi Susu</h3><p class="mn-note">Panas atau es, manis secukupnya</p></div><span class="mn-price">Rp 18.000</span></li>
+        <li class="mn-row mn-row--pick"><div><h3 class="mn-name">Cokelat Panas</h3><p class="mn-note">Teman terbaik untuk donat gula halus</p></div><span class="mn-price">Rp 16.000</span></li>
+        <li class="mn-row"><div><h3 class="mn-name">Teh Tarik</h3><p class="mn-note">Pekat dan berbusa</p></div><span class="mn-price">Rp 15.000</span></li>
+        <li class="mn-row"><div><h3 class="mn-name">Es Lemon Tea</h3><p class="mn-note">Segar, penyeimbang donat manis</p></div><span class="mn-price">Rp 14.000</span></li>
+        <li class="mn-row"><div><h3 class="mn-name">Air Mineral</h3><p class="mn-note">Botol 600 ml</p></div><span class="mn-price">Rp 5.000</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+    <section id="kirim" data-section-key="kirim" data-component-type="marquee" class="bg-background text-foreground" aria-label="Pengambilan dan pembayaran" data-section-id="sec-d591548c-6e14-45cb-ba6e-c9011acf7f3f">
+  <div class="kr-strip">
+    <div class="kr-track">
+      <div class="kr-set">
+        <span>Kurir instan di Bandung</span><i aria-hidden="true"></i>
+        <span>Ambil di toko</span><i aria-hidden="true"></i>
+        <span>QRIS</span><i aria-hidden="true"></i>
+        <span>Transfer bank</span><i aria-hidden="true"></i>
+        <span>Tunai di toko</span><i aria-hidden="true"></i>
+        <span>Digoreng pagi ini</span><i aria-hidden="true"></i>
+      </div>
+      <div class="kr-set" aria-hidden="true">
+        <span>Kurir instan di Bandung</span><i></i>
+        <span>Ambil di toko</span><i></i>
+        <span>QRIS</span><i></i>
+        <span>Transfer bank</span><i></i>
+        <span>Tunai di toko</span><i></i>
+        <span>Digoreng pagi ini</span><i></i>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="paket" data-section-key="paket" data-component-type="bento" class="bg-muted text-foreground py-16 md:py-28" data-section-id="sec-163022d0-088d-4435-b215-0860e7459e72">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Box &amp; layanan</p>
+    <h2 class="mt-4 max-w-[14ch] text-[clamp(38px,5.6vw,80px)] font-medium leading-[1] tracking-[-0.035em] [text-wrap:balance]">Lebih enak dibagi ramai-ramai.</h2>
+    <div class="pk-grid mt-12 md:mt-16">
+      <article class="pk-cell pk-big">
+        <div class="pk-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto box berisi 6 donat campur" /></div>
+        <div class="pk-body">
+          <p class="text-xs uppercase tracking-[0.12em] opacity-70">Box Cicip</p>
+          <h3 class="mt-2 text-3xl font-medium tracking-[-0.025em]">Isi 6, campur varian</h3>
+          <p class="mt-3 text-sm opacity-75">Pilih sendiri komposisi Gula Halus, Cokelat dan Glaze Matcha. Dikemas hangat.</p>
+          <div class="mt-6 flex flex-wrap items-center gap-4">
+            <span class="text-3xl font-medium tracking-[-0.02em]">Rp 45.000</span>
+            <a class="pk-btn" href="https://wa.me/62XXXXXXXXXX?text=Halo%2C%20saya%20mau%20pesan%20Box%20Cicip%20isi%206" data-placeholder>Pesan box</a>
+          </div>
+        </div>
+      </article>
+      <article class="pk-cell">
+        <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Acara &amp; kantor</p>
+        <h3 class="mt-3 text-2xl font-medium tracking-[-0.02em]">Pesanan dalam jumlah besar</h3>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Tanyakan lewat WhatsApp untuk jumlah, tanggal dan harga khusus.</p>
+      </article>
+      <article class="pk-cell">
+        <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Di toko</p>
+        <h3 class="mt-3 text-2xl font-medium tracking-[-0.02em]">Hangat dari penggorengan</h3>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Datang pagi untuk donat yang baru diangkat.</p>
+      </article>
+      <article class="pk-cell pk-wide">
+        <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Bandung</p>
+        <h3 class="mt-3 text-2xl font-medium tracking-[-0.02em]">Kurir instan dari toko ke pintumu</h3>
+      </article>
+    </div>
+  </div>
+</section>
+    <section id="cerita" data-section-key="cerita" data-component-type="story" class="bg-background text-foreground py-16 md:py-28" data-section-id="sec-734d507f-e552-4b1f-958a-66058a58ea35">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <div class="ct-grid">
+      <div class="ct-photo"><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto dapur donat saat pagi, donat baru diangkat dari penggorengan" /></div>
+      <div class="ct-text">
+        <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Cerita kami</p>
+        <blockquote class="mt-6 text-[clamp(28px,3.6vw,52px)] font-medium leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">Kami menggoreng sedikit, sering, dan sebelum toko buka.</blockquote>
+        <p class="mt-8 max-w-[46ch] text-base leading-relaxed text-muted-foreground">Penggorengan kami menyala sebelum matahari terbit. Setiap batch dicicipi dulu, lalu diberi topping saat masih hangat. Yang tidak sesuai tidak sampai ke etalase.</p>
+        <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-muted-foreground">Dari bentuknyalah nama kami datang: cincin yang manis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="pesan" data-section-key="pesan" data-component-type="sticky-split" class="bg-muted text-foreground py-16 md:py-28" data-section-id="sec-91c19a6b-96dd-4eb7-a918-7fcbad334f2d">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <div class="ps-grid">
+      <div class="ps-side">
+        <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Cara pesan</p>
+        <h2 class="mt-4 max-w-[10ch] text-[clamp(40px,5.6vw,80px)] font-medium leading-[1] tracking-[-0.035em] [text-wrap:balance]">Pesan lewat satu chat.</h2>
+        <a class="ps-btn mt-8" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Cincin%20Manis%2C%20saya%20mau%20pesan%20donat" data-placeholder>Buka WhatsApp</a>
+      </div>
+      <ul class="ps-list">
+        <li class="ps-item">
+          <span class="ps-icon"><svg class="lucide lucide-shopping-bag" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+          <div><h3 class="text-2xl font-medium tracking-[-0.02em]">Pilih donat atau box</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Gula Halus, Cokelat, Glaze Matcha, atau Box Cicip isi 6.</p></div>
+        </li>
+        <li class="ps-item">
+          <span class="ps-icon"><svg class="lucide lucide-message-circle" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></span>
+          <div><h3 class="text-2xl font-medium tracking-[-0.02em]">Kirim pesan WhatsApp</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Sebut varian, jumlah, dan jam ambil atau alamat antar. Kami balas dengan total harga.</p></div>
+        </li>
+        <li class="ps-item">
+          <span class="ps-icon"><svg class="lucide lucide-wallet" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg></span>
+          <div><h3 class="text-2xl font-medium tracking-[-0.02em]">Bayar dengan QRIS atau transfer</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Mau bayar tunai? Bayar saat mengambil di toko.</p></div>
+        </li>
+        <li class="ps-item">
+          <span class="ps-icon"><svg class="lucide lucide-truck" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span>
+          <div><h3 class="text-2xl font-medium tracking-[-0.02em]">Ambil atau kami antar</h3><p class="mt-2 text-sm leading-relaxed text-muted-foreground">Ambil di toko, atau pakai kurir instan untuk area Bandung.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+    <section id="beda" data-section-key="beda" data-component-type="comparison" class="bg-background text-foreground py-16 md:py-28" data-section-id="sec-2b5fe190-d300-4504-99eb-de6f179ebd30">
+  <div class="mx-auto max-w-[960px] px-4 md:px-8">
+    <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Bedanya terasa</p>
+    <h2 class="mt-4 max-w-[14ch] text-[clamp(36px,5vw,72px)] font-medium leading-[1] tracking-[-0.035em] [text-wrap:balance]">Digoreng pagi atau donat yang menginap.</h2>
+    <div class="bd-table mt-12">
+      <div class="bd-head"><span></span><span class="bd-us">Cincin Manis</span><span class="text-muted-foreground">Donat kemasan massal</span></div>
+      <div class="bd-row"><span class="bd-label">Waktu goreng</span><span class="bd-us">Pagi hari, bertahap</span><span class="text-muted-foreground">Sering tidak jelas</span></div>
+      <div class="bd-row"><span class="bd-label">Adonan</span><span class="bd-us">Kentang, tanpa pengawet</span><span class="text-muted-foreground">Sering memakai pengawet</span></div>
+      <div class="bd-row"><span class="bd-label">Topping</span><span class="bd-us">Dibuat sendiri, saat hangat</span><span class="text-muted-foreground">Siap pakai</span></div>
+      <div class="bd-row"><span class="bd-label">Stok</span><span class="bd-us">Sedikit, sering diganti</span><span class="text-muted-foreground">Menumpuk di rak</span></div>
+    </div>
+  </div>
+</section>
+    <section id="faq" data-section-key="faq" data-component-type="faq" class="bg-muted text-foreground py-16 md:py-28" data-section-id="sec-18bc002f-eedf-4307-a087-eea63f4a2fb5">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <div class="fq-grid">
+      <div class="fq-side">
+        <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Pertanyaan umum</p>
+        <h2 class="mt-4 max-w-[10ch] text-[clamp(36px,5vw,72px)] font-medium leading-[1] tracking-[-0.035em] [text-wrap:balance]">Sebelum kamu pesan.</h2>
+        <a class="fq-btn mt-8" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Cincin%20Manis%2C%20saya%20mau%20tanya" data-placeholder>Tanya lewat WhatsApp</a>
+      </div>
+      <div class="fq-list">
+        <details class="fq-item" open><summary>Berapa lama donat tetap enak?</summary><p>Paling enak di hari yang sama. Simpan di suhu ruang, dalam wadah yang tidak terlalu rapat.</p></details>
+        <details class="fq-item"><summary>Bisa pesan untuk acara atau kantor?</summary><p>Bisa. Kirim jumlah, tanggal dan lokasi lewat WhatsApp, kami balas dengan harga dan jadwal.</p></details>
+        <details class="fq-item"><summary>Apakah dikirim ke luar Bandung?</summary><p>Saat ini kami melayani ambil di toko dan kurir instan untuk area Bandung, supaya donat tetap segar.</p></details>
+        <details class="fq-item"><summary>Bayarnya bagaimana?</summary><p>QRIS dan transfer bank untuk pesanan online, QRIS atau tunai di toko.</p></details>
+        <details class="fq-item"><summary>Apakah ada bahan alergen?</summary><p>Donat kami mengandung gandum, telur dan susu. Tanyakan lewat WhatsApp untuk alergi lainnya.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="lokasi" data-section-key="lokasi" data-component-type="contact" class="bg-background text-foreground py-16 md:py-28" data-section-id="sec-da727378-a07b-428d-853c-293005244c07">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Datang ke toko</p>
+    <h2 class="mt-4 max-w-[14ch] text-[clamp(38px,5.6vw,80px)] font-medium leading-[1] tracking-[-0.035em] [text-wrap:balance]">Wangi gulanya sampai ke jalan.</h2>
+    <div class="lk-grid mt-12 md:mt-16">
+      <a class="lk-card" href="https://www.google.com/maps/search/?api=1&amp;query=Bandung" data-placeholder>
+        <span class="lk-icon"><svg class="lucide lucide-map-pin" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>
+        <span class="mt-6 block text-xs uppercase tracking-[0.12em] text-muted-foreground">Alamat</span>
+        <span class="mt-2 block text-2xl font-medium tracking-[-0.02em]">Jl. Contoh No. 12, Bandung</span>
+        <span class="mt-4 block text-sm text-muted-foreground">Buka di Google Maps</span>
+      </a>
+      <div class="lk-card">
+        <span class="lk-icon"><svg class="lucide lucide-clock" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+        <span class="mt-6 block text-xs uppercase tracking-[0.12em] text-muted-foreground">Jam buka</span>
+        <span class="mt-2 block text-2xl font-medium tracking-[-0.02em]">Setiap hari<br />08.00 – 21.00</span>
+      </div>
+      <div class="lk-card lk-actions">
+        <span class="block text-xs uppercase tracking-[0.12em] text-muted-foreground">Hubungi &amp; pesan online</span>
+        <a class="lk-btn lk-btn--dark" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Cincin%20Manis" data-placeholder>WhatsApp</a>
+        <a class="lk-btn" href="tel:+62XXXXXXXXXX" data-placeholder>Telepon</a>
+        <a class="lk-btn" href="https://shopee.co.id" data-placeholder>Shopee</a>
+        <a class="lk-btn" href="https://www.tokopedia.com" data-placeholder>Tokopedia</a>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="penutup" data-section-key="penutup" data-component-type="cta" class="bg-foreground text-background py-24 md:py-40" data-section-id="sec-2102014c-0e2d-4215-a05f-23f9292e46ff">
+  <div class="mx-auto max-w-[1280px] px-4 md:px-8">
+    <h2 class="max-w-[14ch] text-[clamp(44px,8vw,120px)] font-medium leading-[0.96] tracking-[-0.04em] [text-wrap:balance]">Donat yang digoreng pagi ini menunggumu.</h2>
+    <div class="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a class="pn-btn" href="https://wa.me/62XXXXXXXXXX?text=Halo%20Cincin%20Manis%2C%20saya%20mau%20pesan%20donat" data-placeholder>Pesan via WhatsApp</a>
+      <p class="text-sm opacity-65">Toko buka setiap hari, 08.00 – 21.00.</p>
+    </div>
+  </div>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <footer class="bg-background text-foreground"><div class="mx-auto max-w-[1280px] px-4 pb-8 pt-16 md:px-8 md:pt-24"><p class="text-[clamp(56px,13vw,200px)] font-medium leading-[0.9] tracking-[-0.05em]">Cincin Manis</p><div class="mt-12 grid gap-6 border-t border-border pt-8 text-sm md:grid-cols-3"><div><p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Alamat</p><p class="mt-2 text-lg">Jl. Contoh No. 12, Bandung</p></div><div><p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Jam buka</p><p class="mt-2 text-lg">Setiap hari, 08.00 – 21.00</p></div><div><p class="text-xs uppercase tracking-[0.12em] text-muted-foreground">Pesan online</p><p class="mt-2 text-lg"><a href="https://shopee.co.id" class="underline underline-offset-4">Shopee</a> · <a href="https://www.tokopedia.com" class="underline underline-offset-4">Tokopedia</a></p></div></div><p class="mt-12 text-xs text-muted-foreground">© 2026 Cincin Manis. Seluruh hak cipta dilindungi.</p></div></footer>
+  </div>
+</body>
+</html>

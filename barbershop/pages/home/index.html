@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Harlow &amp; Sons</title>
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(1 0 0);--foreground:oklch(0.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(0.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--muted-foreground:oklch(0.556 0 0);--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--border:oklch(0 0 0 / 7%);--input:oklch(0 0 0 / 7%);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}.dark{--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card:oklch(0.205 0 0);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.205 0 0);--popover-foreground:oklch(0.985 0 0);--muted:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--border:oklch(1 0 0 / 7%);--input:oklch(1 0 0 / 7%);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="light"]{--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="dark"]{--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700..900&amp;family=Instrument+Serif:ital@1&amp;family=Inter:wght@400&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="relative w-full z-40 bg-background border-b border-border transition-all data-[alignment=right]:[&_nav]:justify-between [&_.nav-links]:justify-end data-[link-size=medium]:[&_nav_a]:text-sm data-[link-size=medium]:[&_nav_a]:py-1.5 data-[link-size=medium]:[&_nav_a]:px-3" data-behavior="static" data-link-size="medium" data-alignment="right">
+    <nav class="h-0 overflow-hidden"><a href="/" data-slot="brand-logo" class="sr-only">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">H</div>
+      <span class="text-lg font-heading font-bold tracking-tight">Harlow &amp; Sons</span></span>
+    </a><div class="nav-links hidden"></div><div id="mobile-menu" class="hidden"></div><button type="button" data-action="toggle-mobile-menu" aria-hidden="true" tabindex="-1" class="hidden"></button><button type="button" data-theme-toggle="true" aria-hidden="true" tabindex="-1" class="hidden"><svg class="hidden dark:block h-4 w-4" viewBox="0 0 24 24"></svg><svg class="block dark:hidden h-4 w-4" viewBox="0 0 24 24"></svg></button></nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="nav" data-section-key="nav" data-component-type="navbar" data-section-id="sec-f6d5231d-478c-4498-9e8e-eae00b156016">
+  <div class="nv-bar">
+    <button class="nv-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nv-menu"><span></span><span></span><span></span></button>
+    <a class="nv-book" href="#prices" data-go="book">Book now</a>
+    <a class="nv-brand" href="#top" data-go="top">Harlow &amp; Sons</a>
+  </div>
+  <div class="nv-menu" id="nv-menu" aria-hidden="true">
+    <nav class="nv-links" aria-label="Main">
+      <a href="#story" data-go="story"><span>Story</span></a>
+      <a href="#services" data-go="services"><span>Services</span></a>
+      <a href="#prices" data-go="book"><span>Prices</span></a>
+    </nav>
+  </div>
+</section>
+    <section id="hero" data-section-key="hero" data-component-type="hero" data-section-id="sec-ef63ca15-b26c-409a-98e6-299fefb8a72b">
+  <div class="hw-track">
+    <div class="hw-stage">
+      <img class="hw-poster" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_083718_c8524a81-d2b0-4a54-85db-53b3a2b15cec.png&amp;w=1344&amp;q=85" alt="Harlow &amp; Sons barbershop facade at night, brass-framed glass doors open" fetchpriority="high">
+      <video class="hw-film" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_084447_3bbaa061-ffaa-47af-b573-8e48391b3571.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <canvas class="hw-canvas" aria-hidden="true"></canvas>
+      <div class="hw-idle" aria-hidden="true">
+        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_084449_c9b2a33a-5a71-44e2-b94c-ac8a12eb23c4.mp4" muted playsinline preload="auto" tabindex="-1"></video>
+        <video src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_084449_c9b2a33a-5a71-44e2-b94c-ac8a12eb23c4.mp4" muted playsinline preload="auto" tabindex="-1"></video>
+      </div>
+      <div class="hw-grad"></div>
+      <div class="hw-payoff">
+        <h1 class="hw-line">Your chair is ready.</h1>
+        <div class="hw-btns">
+          <a class="hs-btn hs-brass" href="#prices" data-go="book">Book now</a>
+          <a class="hs-btn hs-ghost" href="#prices" data-go="book">See prices</a>
+          <a class="hs-btn hs-ghost" href="#story" data-go="story">Our story</a>
+        </div>
+      </div>
+      <div class="hw-cue">
+        <span class="hw-cue-text">Scroll to step inside</span>
+        <svg class="hw-cue-arrow lucide lucide-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="none" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="story" data-section-key="story" data-component-type="about" data-section-id="sec-fbc4ab7b-6886-49e2-9214-c858c3627865">
+  <div class="st-grid">
+    <div class="st-copy">
+      <p class="st-label" data-reveal>Our story</p>
+      <h2 class="st-title hs-wide" data-reveal style="--d:.08s">20 years,<br>set in<br>brass.</h2>
+      <p class="st-body" data-reveal style="--d:.16s">Since 2004, Harlow &amp; Sons has been a home for classic barbering — sharp cuts, closer shaves and unwavering attention to detail. Built on craft, community and modern tradition, we keep things simple: great service, properly done.</p>
+      <a class="hs-btn hs-ink st-btn" href="#prices" data-go="book" data-reveal style="--d:.24s">Book now</a>
+    </div>
+    <div class="st-card" data-reveal style="--d:.12s">
+      <img class="st-still" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261216_071326_00ec99b9-b53f-4f94-a50b-c5d0f9f9551e.png&amp;w=1120&amp;q=85" alt="A barber's straight razor and hot towel at the chair" loading="lazy">
+      <video class="st-loop" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_071431_af41ba8e-788d-4ad6-a33a-8429b27a69e9.mp4" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <video class="st-loop" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261216_071431_af41ba8e-788d-4ad6-a33a-8429b27a69e9.mp4" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+    </div>
+  </div>
+</section>
+    <section id="services" data-section-key="services" data-component-type="services" data-section-id="sec-2b4cc8da-fb63-4594-88b6-e473a3e4c724">
+  <div class="sv-grid">
+    <article class="sv-card">
+      <div class="sv-rise">
+        <div class="sv-frame"><div class="sv-img" style="--x:0%;--y:0%" role="img" aria-label="Slick back, side profile"></div></div>
+        <h3 class="sv-title hs-wide">Slick back</h3>
+        <p class="sv-cap">A clean, timeless finish.</p>
+      </div>
+    </article>
+    <article class="sv-card">
+      <div class="sv-rise">
+        <div class="sv-frame"><div class="sv-img" style="--x:100%;--y:0%" role="img" aria-label="Buzz cut, from behind"></div></div>
+        <h3 class="sv-title hs-wide">Buzz cut</h3>
+        <p class="sv-cap">A low-maintenance classic.</p>
+      </div>
+    </article>
+    <article class="sv-card">
+      <div class="sv-rise">
+        <div class="sv-frame"><div class="sv-img" style="--x:0%;--y:100%" role="img" aria-label="Modern mullet, three-quarter view"></div></div>
+        <h3 class="sv-title hs-wide">Modern mullet</h3>
+        <p class="sv-cap">Texture and shape, with attitude.</p>
+      </div>
+    </article>
+    <article class="sv-card">
+      <div class="sv-rise">
+        <div class="sv-frame"><div class="sv-img" style="--x:100%;--y:100%" role="img" aria-label="Curly top, facing forward"></div></div>
+        <h3 class="sv-title hs-wide">Curly top</h3>
+        <p class="sv-cap">Natural volume, defined and controlled.</p>
+      </div>
+    </article>
+  </div>
+</section>
+    <section id="prices" data-section-key="prices" data-component-type="pricing" data-section-id="sec-3e12c1ce-ca6d-42cb-8693-f17e7fdd06e7">
+  <div class="pr-track">
+    <div class="pr-sticky">
+      <div class="pr-head">
+        <h2 class="pr-title hs-wide" data-reveal>See our price list.</h2>
+        <a class="hs-btn hs-ink" href="#prices" data-go="book" data-reveal style="--d:.1s">Book now</a>
+      </div>
+      <div class="pr-cols">
+        <div class="pr-col">
+          <div class="pr-calc" aria-hidden="true">
+            <div class="pr-lcd">$0.00</div>
+            <div class="pr-keys"><i>7</i><i>8</i><i>9</i><i>C</i><i>4</i><i>5</i><i>6</i><i>+</i><i>1</i><i>2</i><i>3</i><i>=</i><b>Total</b></div>
+            <div class="pr-slot"></div>
+          </div>
+          <div class="pr-wrap">
+            <div class="pr-receipt">
+              <div class="pr-rh">Harlow &amp; Sons</div>
+              <div class="pr-rs">Barbershop</div>
+              <hr>
+              <p class="pr-line" data-price="45"><span>Haircut</span><span>$45</span></p>
+              <p class="pr-line" data-price="30"><span>Skin Fade</span><span>$30</span></p>
+              <p class="pr-line" data-price="20"><span>Beard Trim</span><span>$20</span></p>
+              <p class="pr-line" data-price="25"><span>Hot Towel Shave</span><span>$25</span></p>
+              <p class="pr-line" data-price="15"><span>Haircut + Beard</span><span>$15</span></p>
+              <hr>
+              <p class="pr-line pr-total" data-total="135"><span>Total</span><span>$135</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="pr-col">
+          <div class="pr-calc" aria-hidden="true">
+            <div class="pr-lcd">$0.00</div>
+            <div class="pr-keys"><i>7</i><i>8</i><i>9</i><i>C</i><i>4</i><i>5</i><i>6</i><i>+</i><i>1</i><i>2</i><i>3</i><i>=</i><b>Total</b></div>
+            <div class="pr-slot"></div>
+          </div>
+          <div class="pr-wrap">
+            <div class="pr-receipt">
+              <div class="pr-rh">Harlow &amp; Sons</div>
+              <div class="pr-rs">Barbershop</div>
+              <hr>
+              <p class="pr-line" data-price="50"><span>Haircut</span><span>$50</span></p>
+              <p class="pr-line" data-price="35"><span>Skin Fade</span><span>$35</span></p>
+              <p class="pr-line" data-price="20"><span>Beard Trim</span><span>$20</span></p>
+              <p class="pr-line" data-price="25"><span>Hot Towel Shave</span><span>$25</span></p>
+              <p class="pr-line" data-price="15"><span>Haircut + Beard</span><span>$15</span></p>
+              <hr>
+              <p class="pr-line pr-total" data-total="145"><span>Total</span><span>$145</span></p>
+            </div>
+          </div>
+        </div>
+        <div class="pr-col">
+          <div class="pr-calc" aria-hidden="true">
+            <div class="pr-lcd">$0.00</div>
+            <div class="pr-keys"><i>7</i><i>8</i><i>9</i><i>C</i><i>4</i><i>5</i><i>6</i><i>+</i><i>1</i><i>2</i><i>3</i><i>=</i><b>Total</b></div>
+            <div class="pr-slot"></div>
+          </div>
+          <div class="pr-wrap">
+            <div class="pr-receipt">
+              <div class="pr-rh">Harlow &amp; Sons</div>
+              <div class="pr-rs">Barbershop</div>
+              <hr>
+              <p class="pr-line" data-price="55"><span>Haircut</span><span>$55</span></p>
+              <p class="pr-line" data-price="40"><span>Skin Fade</span><span>$40</span></p>
+              <p class="pr-line" data-price="25"><span>Beard Trim</span><span>$25</span></p>
+              <p class="pr-line" data-price="30"><span>Hot Towel Shave</span><span>$30</span></p>
+              <p class="pr-line" data-price="15"><span>Haircut + Beard</span><span>$15</span></p>
+              <hr>
+              <p class="pr-line pr-total" data-total="165"><span>Total</span><span>$165</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pr-end"></div>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <footer class="w-full bg-neutral-950 text-neutral-300"><div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-10 sm:flex-row sm:items-center sm:justify-between"><a href="/" data-slot="brand-logo" class="text-sm font-bold uppercase tracking-[0.14em] text-[#D2A65A]">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">H</div>
+      <span class="text-lg font-heading font-bold tracking-tight">Harlow &amp; Sons</span></span>
+    </a><p class="text-sm text-neutral-400">Classic barbering since 2004.</p></div></footer>
+  </div>
+</body>
+</html>

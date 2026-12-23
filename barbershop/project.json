@@ -1,0 +1,92 @@
+{
+  "id": "proj-1797930057546",
+  "name": "Harlow & Sons",
+  "slug": "barbershop",
+  "logo": null,
+  "palette": "slate-neutral",
+  "typeface": "geist",
+  "created_at": "2026-12-22T09:00:57.546016700+00:00",
+  "updated_at": "2026-12-22T09:02:19.637431400+00:00",
+  "layout": {
+    "id": "lay-1797930057546",
+    "link_size": "medium",
+    "show_theme_toggle": true,
+    "nav_alignment": "right",
+    "navbar_behavior": "static",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": null,
+    "transparent_json": null,
+    "created_at": "2026-12-22T09:00:57.546016700+00:00",
+    "updated_at": "2026-12-22T09:24:25.310054300+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1797930057546",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-22T09:00:57.546016700+00:00",
+      "updated_at": "2026-12-22T09:00:57.546016700+00:00",
+      "sections": [
+        {
+          "id": "sec-f6d5231d-478c-4498-9e8e-eae00b156016",
+          "section_key": "nav",
+          "component_type": "navbar",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/nav.html",
+          "props_json": null,
+          "created_at": "2026-12-22T09:02:22.234166800+00:00",
+          "updated_at": "2026-12-22T09:10:59.171553900+00:00"
+        },
+        {
+          "id": "sec-ef63ca15-b26c-409a-98e6-299fefb8a72b",
+          "section_key": "hero",
+          "component_type": "hero",
+          "position": 1,
+          "is_visible": true,
+          "file_path": "pages/home/sections/hero.html",
+          "props_json": null,
+          "created_at": "2026-12-22T09:02:25.108102200+00:00",
+          "updated_at": "2026-12-22T09:10:59.171553900+00:00"
+        },
+        {
+          "id": "sec-fbc4ab7b-6886-49e2-9214-c858c3627865",
+          "section_key": "story",
+          "component_type": "about",
+          "position": 2,
+          "is_visible": true,
+          "file_path": "pages/home/sections/story.html",
+          "props_json": null,
+          "created_at": "2026-12-22T09:02:25.502594700+00:00",
+          "updated_at": "2026-12-22T09:10:59.171553900+00:00"
+        },
+        {
+          "id": "sec-2b4cc8da-fb63-4594-88b6-e473a3e4c724",
+          "section_key": "services",
+          "component_type": "services",
+          "position": 3,
+          "is_visible": true,
+          "file_path": "pages/home/sections/services.html",
+          "props_json": null,
+          "created_at": "2026-12-22T09:02:25.906547900+00:00",
+          "updated_at": "2026-12-22T09:10:59.171553900+00:00"
+        },
+        {
+          "id": "sec-3e12c1ce-ca6d-42cb-8693-f17e7fdd06e7",
+          "section_key": "prices",
+          "component_type": "pricing",
+          "position": 4,
+          "is_visible": true,
+          "file_path": "pages/home/sections/prices.html",
+          "props_json": null,
+          "created_at": "2026-12-22T09:02:26.239018900+00:00",
+          "updated_at": "2026-12-22T09:10:59.171553900+00:00"
+        }
+      ]
+    }
+  ]
+}

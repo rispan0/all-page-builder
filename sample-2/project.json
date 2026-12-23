@@ -1,0 +1,191 @@
+{
+  "id": "proj-1797321609550",
+  "name": "Cincin Manis",
+  "slug": "sample-2",
+  "logo": null,
+  "palette": "teal-ocean",
+  "typeface": "geist",
+  "created_at": "2026-12-15T08:00:09.550063700+00:00",
+  "updated_at": "2026-12-15T08:27:24.967435800+00:00",
+  "layout": {
+    "id": "lay-1797321609550",
+    "link_size": "medium",
+    "show_theme_toggle": true,
+    "nav_alignment": "right",
+    "navbar_behavior": "sticky",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": "[{\"id\":\"link-1\",\"label\":\"Varian\",\"url\":\"#biji\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-2\",\"label\":\"Teman donat\",\"url\":\"#menu\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-3\",\"label\":\"Cerita\",\"url\":\"#cerita\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-4\",\"label\":\"Lokasi\",\"url\":\"#lokasi\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0}]",
+    "transparent_json": null,
+    "created_at": "2026-12-15T08:00:09.550063700+00:00",
+    "updated_at": "2026-12-16T04:42:59.587844200+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1797321609550",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-15T08:00:09.550063700+00:00",
+      "updated_at": "2026-12-15T08:00:09.550063700+00:00",
+      "sections": [
+        {
+          "id": "sec-1d88cc67-77ca-4955-83d6-05d92e31d088",
+          "section_key": "scrub",
+          "component_type": "custom",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/scrub.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:50.792050100+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-82d8fb00-e118-4e5a-961b-193b818c0010",
+          "section_key": "biji",
+          "component_type": "custom",
+          "position": 1,
+          "is_visible": true,
+          "file_path": "pages/home/sections/biji.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:51.128771600+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-9d7382fc-13fd-471e-98a8-5c4fe10f7410",
+          "section_key": "pernyataan",
+          "component_type": "custom",
+          "position": 2,
+          "is_visible": true,
+          "file_path": "pages/home/sections/pernyataan.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:51.432241100+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-c669545f-5fa3-41cd-8e4d-e68d1b8e5b97",
+          "section_key": "seduh",
+          "component_type": "custom",
+          "position": 3,
+          "is_visible": true,
+          "file_path": "pages/home/sections/seduh.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:51.767243300+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-be7dd259-fdd1-4801-988b-84ac3199c8a1",
+          "section_key": "angka",
+          "component_type": "custom",
+          "position": 4,
+          "is_visible": true,
+          "file_path": "pages/home/sections/angka.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:52.101656+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-a31b9c29-7749-4313-a93b-c4a88759eb61",
+          "section_key": "menu",
+          "component_type": "custom",
+          "position": 5,
+          "is_visible": true,
+          "file_path": "pages/home/sections/menu.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:52.402184400+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-d591548c-6e14-45cb-ba6e-c9011acf7f3f",
+          "section_key": "kirim",
+          "component_type": "custom",
+          "position": 6,
+          "is_visible": true,
+          "file_path": "pages/home/sections/kirim.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:52.735780900+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-163022d0-088d-4435-b215-0860e7459e72",
+          "section_key": "paket",
+          "component_type": "custom",
+          "position": 7,
+          "is_visible": true,
+          "file_path": "pages/home/sections/paket.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:53.070017800+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-734d507f-e552-4b1f-958a-66058a58ea35",
+          "section_key": "cerita",
+          "component_type": "custom",
+          "position": 8,
+          "is_visible": true,
+          "file_path": "pages/home/sections/cerita.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:53.371252500+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-91c19a6b-96dd-4eb7-a918-7fcbad334f2d",
+          "section_key": "pesan",
+          "component_type": "custom",
+          "position": 9,
+          "is_visible": true,
+          "file_path": "pages/home/sections/pesan.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:53.705100200+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-2b5fe190-d300-4504-99eb-de6f179ebd30",
+          "section_key": "beda",
+          "component_type": "custom",
+          "position": 10,
+          "is_visible": true,
+          "file_path": "pages/home/sections/beda.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:54.008532900+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-18bc002f-eedf-4307-a087-eea63f4a2fb5",
+          "section_key": "faq",
+          "component_type": "custom",
+          "position": 11,
+          "is_visible": true,
+          "file_path": "pages/home/sections/faq.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:54.306372400+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-da727378-a07b-428d-853c-293005244c07",
+          "section_key": "lokasi",
+          "component_type": "custom",
+          "position": 12,
+          "is_visible": true,
+          "file_path": "pages/home/sections/lokasi.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:54.638426900+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        },
+        {
+          "id": "sec-2102014c-0e2d-4215-a05f-23f9292e46ff",
+          "section_key": "penutup",
+          "component_type": "custom",
+          "position": 13,
+          "is_visible": true,
+          "file_path": "pages/home/sections/penutup.html",
+          "props_json": null,
+          "created_at": "2026-12-15T08:08:54.872558900+00:00",
+          "updated_at": "2026-12-15T08:29:17.469861300+00:00"
+        }
+      ]
+    }
+  ]
+}

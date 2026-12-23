@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - VoltRide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(0.99 0.006 195);--foreground:oklch(0.2 0.02 200);--card:oklch(1 0 0);--card-foreground:oklch(0.2 0.02 200);--popover:oklch(1 0 0);--popover-foreground:oklch(0.2 0.02 200);--muted:oklch(0.96 0.016 195);--muted-foreground:oklch(0.5 0.03 198);--primary:oklch(0.55 0.12 195);--primary-foreground:oklch(0.99 0.006 195);--secondary:oklch(0.93 0.035 195);--secondary-foreground:oklch(0.3 0.06 195);--accent:oklch(0.93 0.035 195);--accent-foreground:oklch(0.3 0.06 195);--border:oklch(0 0 0 / 8%);--input:oklch(0 0 0 / 8%);--ring:oklch(0.55 0.12 195);--brand-primary:oklch(0.55 0.12 195);}.dark{--background:oklch(0.17 0.018 198);--foreground:oklch(0.96 0.01 195);--card:oklch(0.22 0.02 198);--card-foreground:oklch(0.96 0.01 195);--popover:oklch(0.22 0.02 198);--popover-foreground:oklch(0.96 0.01 195);--muted:oklch(0.26 0.022 198);--muted-foreground:oklch(0.72 0.025 195);--primary:oklch(0.7 0.13 195);--primary-foreground:oklch(0.16 0.03 195);--secondary:oklch(0.29 0.035 195);--secondary-foreground:oklch(0.9 0.04 195);--accent:oklch(0.29 0.035 195);--accent-foreground:oklch(0.9 0.04 195);--border:oklch(1 0 0 / 8%);--input:oklch(1 0 0 / 8%);--ring:oklch(0.7 0.13 195);--brand-primary:oklch(0.55 0.12 195);}[data-bg-mode="light"]{--primary:oklch(0.55 0.12 195);--primary-foreground:oklch(0.99 0.006 195);--secondary:oklch(0.93 0.035 195);--secondary-foreground:oklch(0.3 0.06 195);--accent:oklch(0.93 0.035 195);--accent-foreground:oklch(0.3 0.06 195);--ring:oklch(0.55 0.12 195);--brand-primary:oklch(0.55 0.12 195);}[data-bg-mode="dark"]{--primary:oklch(0.7 0.13 195);--primary-foreground:oklch(0.16 0.03 195);--secondary:oklch(0.29 0.035 195);--secondary-foreground:oklch(0.9 0.04 195);--accent:oklch(0.29 0.035 195);--accent-foreground:oklch(0.9 0.04 195);--ring:oklch(0.7 0.13 195);--brand-primary:oklch(0.55 0.12 195);}
+:root{--font-heading:'Space Grotesk',ui-sans-serif, system-ui, sans-serif;--font-sans:'Inter',ui-sans-serif, system-ui, sans-serif;}body{font-family:var(--font-sans);}h1,h2{font-family:var(--font-heading);}h3,h4,h5,h6{font-family:var(--font-sans)!important;}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-b border-border transition-all data-[alignment=right]:[&_nav]:justify-between [&_.nav-links]:justify-end data-[link-size=medium]:[&_nav_a]:text-sm data-[link-size=medium]:[&_nav_a]:py-1.5 data-[link-size=medium]:[&_nav_a]:px-3" data-behavior="fixed" data-link-size="medium" data-alignment="right">
+    <nav class="w-full bg-background/95 backdrop-blur-md transition-colors border-b border-border">
+  <div class="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+    <a href="/" data-slot="brand-logo" class="flex shrink-0 items-center gap-3 text-decoration-none">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">V</div>
+      <span class="text-lg font-heading font-bold tracking-tight">VoltRide</span></span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-links hidden md:flex md:flex-1 md:items-center md:px-8 gap-1.5 font-medium font-sans">
+      <a href="#model" data-nav-id="link-1" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Model</a>
+      <a href="#galeri" data-nav-id="link-7" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Galeri</a>
+      <a href="#hemat" data-nav-id="link-2" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Hitung hemat</a>
+      <a href="#harga" data-nav-id="link-3" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Harga</a>
+      <a href="#cara" data-nav-id="link-4" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Cara beli</a>
+      <a href="#faq" data-nav-id="link-5" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">FAQ</a>
+      <a href="#lokasi" data-nav-id="link-6" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Lokasi</a>
+    </div>
+
+    <!-- Right Actions -->
+    <div class="ml-auto flex shrink-0 items-center gap-2">
+      <button type="button" data-interactive-trigger="true" data-theme-toggle="true" aria-label="Toggle theme" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+        <svg class="hidden h-4 w-4 dark:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg class="block h-4 w-4 dark:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" data-interactive-trigger="true" data-action="toggle-mobile-menu" aria-label="Toggle mobile menu" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-background px-4 pt-2 pb-3 space-y-1 font-sans">
+    <a href="#model" data-nav-id="link-1" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Model</a>
+    <a href="#galeri" data-nav-id="link-7" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Galeri</a>
+    <a href="#hemat" data-nav-id="link-2" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Hitung hemat</a>
+    <a href="#harga" data-nav-id="link-3" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Harga</a>
+    <a href="#cara" data-nav-id="link-4" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Cara beli</a>
+    <a href="#faq" data-nav-id="link-5" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">FAQ</a>
+    <a href="#lokasi" data-nav-id="link-6" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Lokasi</a>
+  </div>
+</nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="hero" data-section-key="hero" data-component-type="hero" class="hero-cover" data-section-id="sec-7567387b-a332-4ac8-85bd-29aaba284ed1">
+  <div class="hero-track">
+    <div class="hero-stage">
+      <div class="hero-world">
+        <div class="hero-sky" aria-hidden="true"></div>
+        <div class="hero-back">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <section class="hero-sights" aria-label="Merek skuter listrik di showroom">
+            <div class="hero-sights-track">
+              <article class="hero-card">
+                <span class="hero-card-kicker">Fox-R</span>
+                <span class="hero-card-icon" aria-hidden="true"><svg class="lucide lucide-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+                <h3>Polytron</h3>
+                <p>Bisa dicoba gratis di showroom.</p>
+              </article>
+              <article class="hero-card">
+                <span class="hero-card-kicker">Cervo</span>
+                <span class="hero-card-icon" aria-hidden="true"><svg class="lucide lucide-battery-charging" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 7-3 5h4l-3 5"/><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"/><path d="M22 14v-4"/><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"/></svg></span>
+                <h3>Alva</h3>
+                <p>Bisa dicoba gratis di showroom.</p>
+              </article>
+              <article class="hero-card">
+                <span class="hero-card-kicker">T1800</span>
+                <span class="hero-card-icon" aria-hidden="true"><svg class="lucide lucide-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+                <h3>United E-Motor</h3>
+                <p>Bisa dicoba gratis di showroom.</p>
+              </article>
+              <article class="hero-card">
+                <span class="hero-card-kicker">G1</span>
+                <span class="hero-card-icon" aria-hidden="true"><svg class="lucide lucide-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg></span>
+                <h3>Gesits</h3>
+                <p>Bisa dicoba gratis di showroom.</p>
+              </article>
+              <article class="hero-card">
+                <span class="hero-card-kicker">EM1 e:</span>
+                <span class="hero-card-icon" aria-hidden="true"><svg class="lucide lucide-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></span>
+                <h3>Honda</h3>
+                <p>Bisa dicoba gratis di showroom.</p>
+              </article>
+              <article class="hero-card">
+                <span class="hero-card-kicker">Tanya model</span>
+                <span class="hero-card-icon" aria-hidden="true"><svg class="lucide lucide-battery-charging" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m11 7-3 5h4l-3 5"/><path d="M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935"/><path d="M22 14v-4"/><path d="M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936"/></svg></span>
+                <h3>Yadea</h3>
+                <p>Model yang tersedia kami kirim lewat WhatsApp.</p>
+              </article>
+              <article class="hero-card">
+                <span class="hero-card-kicker">Tanya model</span>
+                <span class="hero-card-icon" aria-hidden="true"><svg class="lucide lucide-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
+                <h3>Selis</h3>
+                <p>Model yang tersedia kami kirim lewat WhatsApp.</p>
+              </article>
+            </div>
+          </section>
+          <div class="hero-ground" aria-hidden="true"></div>
+        </div>
+        <div class="hero-controls" aria-label="Geser merek">
+          <button type="button" class="hero-nav hero-prev" aria-label="Merek sebelumnya"><svg class="lucide lucide-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+          <button type="button" class="hero-nav hero-next" aria-label="Merek berikutnya"><svg class="lucide lucide-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+        </div>
+        <h1 class="hero-title font-heading">VoltRide</h1>
+        <div class="hero-split hero-split-left" aria-hidden="true"><img src="assets/home/5a4f7699-482d-4f8a-8f53-dbd438979fa5-1796982314579288.png" alt="" class="hero-photo"></div>
+        <div class="hero-split hero-split-right" aria-hidden="true"><img src="assets/home/5a4f7699-482d-4f8a-8f53-dbd438979fa5-1796982314579288.png" alt="" class="hero-photo"></div>
+        <div class="hero-bridge" aria-hidden="true"><img src="assets/home/5a4f7699-482d-4f8a-8f53-dbd438979fa5-1796982314579288.png" alt="" class="hero-photo"></div>
+        <div class="hero-close" aria-hidden="true"><img src="assets/home/5a4f7699-482d-4f8a-8f53-dbd438979fa5-1796982314579288.png" alt="" class="hero-close-img"><div class="hero-close-dim"></div></div>
+        <div class="hero-shade" aria-hidden="true"></div>
+      </div>
+      <section class="hero-intro" aria-label="Tentang VoltRide">
+        <p>Showroom skuter listrik multi-merek di Bandung. Bandingkan tujuh merek dan coba gratis di satu tempat.</p>
+        <div class="hero-tags" aria-label="Keunggulan VoltRide">
+          <span>7 merek</span><span>Test ride gratis</span><span>Servis gratis 1 tahun</span>
+        </div>
+        <div class="hero-actions">
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20booking%20test%20ride%20skuter%20listrik" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn bg-primary text-primary-foreground">Booking test ride</a>
+          <a href="#harga" class="vr-btn vr-btn-ghost border border-border text-foreground">Lihat daftar harga</a>
+        </div>
+      </section>
+      <section class="hero-panel hero-panel-a" aria-label="Hemat dengan skuter listrik">
+        <h2 class="font-heading">Ngecas, bukan isi bensin.</h2>
+        <p>Isi daya di rumah, berangkat tanpa antre di SPBU.</p>
+        <dl class="hero-panel-facts">
+          <div><dt class="font-heading">Rp1 juta</dt><dd>DP mulai dari, lewat leasing</dd></div>
+          <div><dt class="font-heading">1 tahun</dt><dd>Servis gratis di bengkel showroom</dd></div>
+        </dl>
+      </section>
+      <section class="hero-panel hero-panel-b" aria-label="Pilihan merek">
+        <h2 class="font-heading">Tujuh merek, satu showroom.</h2>
+        <p>Polytron, Alva, United E-Motor, Selis, Gesits, Yadea dan Honda. Semua bisa dicoba di hari yang sama.</p>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20booking%20test%20ride%20skuter%20listrik" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn bg-primary text-primary-foreground hero-panel-btn">Booking test ride</a>
+      </section>
+    </div>
+  </div>
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <ul class="hero-facts border-t border-border">
+      <li><span class="hero-fact-num font-heading">DP Rp1 juta</span><span class="text-sm text-muted-foreground">cicilan via leasing</span></li>
+      <li><span class="hero-fact-num font-heading">Servis gratis</span><span class="text-sm text-muted-foreground">selama 1 tahun</span></li>
+      <li><span class="hero-fact-num font-heading">09.00–20.00</span><span class="text-sm text-muted-foreground">buka setiap hari</span></li>
+      <li><span class="hero-fact-num font-heading">Antar gratis</span><span class="text-sm text-muted-foreground">se-Bandung Raya</span></li>
+    </ul>
+  </div>
+</section>
+    <section id="model" data-section-key="model" data-component-type="bento" class="bg-background text-foreground" data-section-id="sec-7f181c5f-3bed-4167-9af0-bd2ad1c51d93">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 model-wrap">
+    <div class="model-head">
+      <h2 class="model-title font-heading">Tujuh merek, satu showroom.</h2>
+      <p class="text-muted-foreground model-sub">Polytron, Alva, United E-Motor, Selis, Gesits, Yadea dan Honda. Semua bisa Anda lihat dan coba di hari yang sama.</p>
+    </div>
+    <div class="bento">
+      <article class="cell cell-a bg-muted">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto Polytron Fox-R di showroom VoltRide, tampak samping" class="cell-img">
+        <div class="cell-body">
+          <p class="text-sm text-muted-foreground">Polytron</p>
+          <h3 class="cell-name font-heading">Fox-R</h3>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20test%20ride%20Polytron%20Fox-R" data-placeholder target="_blank" rel="noopener noreferrer" class="cell-link text-foreground">Test ride Fox-R</a>
+        </div>
+      </article>
+      <article class="cell cell-b bg-muted">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto Honda EM1 e: di showroom VoltRide" class="cell-img">
+        <div class="cell-body">
+          <p class="text-sm text-muted-foreground">Honda</p>
+          <h3 class="cell-name font-heading">EM1 e:</h3>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20test%20ride%20Honda%20EM1%20e%3A" data-placeholder target="_blank" rel="noopener noreferrer" class="cell-link text-foreground">Test ride EM1 e:</a>
+        </div>
+      </article>
+      <article class="cell cell-c bg-primary text-primary-foreground">
+        <p class="text-sm cell-c-label">Bawa pulang dengan</p>
+        <p class="cell-price font-heading">DP Rp1 juta</p>
+        <p class="text-sm cell-c-label">Cicilan lewat Adira, FIF atau BAF.</p>
+      </article>
+      <article class="cell cell-d bg-muted">
+        <p class="text-sm text-muted-foreground">Merek di showroom</p>
+        <ul class="brand-list font-heading">
+          <li>Polytron</li><li>Alva</li><li>United</li><li>Selis</li><li>Gesits</li><li>Yadea</li><li>Honda</li>
+        </ul>
+      </article>
+      <article class="cell cell-e bg-muted">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto Alva Cervo di showroom VoltRide" class="cell-img">
+        <div class="cell-body">
+          <p class="text-sm text-muted-foreground">Alva</p>
+          <h3 class="cell-name font-heading">Cervo</h3>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20test%20ride%20Alva%20Cervo" data-placeholder target="_blank" rel="noopener noreferrer" class="cell-link text-foreground">Test ride Cervo</a>
+        </div>
+      </article>
+      <article class="cell cell-f vr-band">
+        <h3 class="cell-f-title font-heading">Belum yakin pilih yang mana?</h3>
+        <p class="text-sm cell-f-copy">Coba dua atau tiga model berturut-turut. Tim kami bantu bandingkan tanpa memaksa.</p>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20coba%20beberapa%20model%20sekaligus" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn vr-band-btn">Atur jadwal coba</a>
+      </article>
+    </div>
+  </div>
+</section>
+    <section id="galeri" data-section-key="galeri" data-component-type="gallery" class="bg-muted text-foreground" data-section-id="sec-93c2311c-65bc-4fa0-add4-2cb2836d3a20">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 gal-wrap">
+    <div class="gal-head">
+      <h2 class="gal-title font-heading">Lihat dulu dari dekat.</h2>
+      <p class="text-muted-foreground gal-sub">Pilih merek, lalu klik foto untuk melihatnya lebih besar. Semua unit bisa dicoba di showroom.</p>
+    </div>
+    <div class="gal-filters" role="group" aria-label="Filter merek">
+      <button type="button" class="gal-chip border border-border" data-filter="semua" aria-pressed="true">Semua</button>
+      <button type="button" class="gal-chip border border-border" data-filter="volta" aria-pressed="false">Volta</button>
+      <button type="button" class="gal-chip border border-border" data-filter="viar" aria-pressed="false">Viar</button>
+      <button type="button" class="gal-chip border border-border" data-filter="lainnya" aria-pressed="false">Merek lain</button>
+    </div>
+    <ul class="gal-grid">
+      <li class="gal-item gal-item-big" data-brand="volta">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto Volta Virgo">
+          <img src="assets/home/images-1-1796978232280954.jpg" alt="Skuter listrik Volta Virgo warna merah, tampak samping" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground">Volta</span> <span class="gal-name font-heading">Virgo</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20Volta%20Virgo" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item" data-brand="volta">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto Volta Tipe 301">
+          <img src="assets/home/images-3-1796978232290805.jpg" alt="Skuter listrik Volta Tipe 301 warna merah dengan box belakang" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground">Volta</span> <span class="gal-name font-heading">Tipe 301</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20Volta%20Tipe%20301" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item" data-brand="viar">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto skuter Viar warna hijau mint">
+          <img src="assets/home/images-6-1796978232304733.jpg" alt="Skuter listrik Viar warna hijau mint" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground">Viar</span> <span class="gal-name font-heading" data-placeholder>Nama model</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20Viar%20hijau%20mint" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item" data-brand="lainnya">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto skuter listrik warna biru muda">
+          <img src="assets/home/images-2-1796978232284480.jpg" alt="Skuter listrik sporty warna biru muda" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground" data-placeholder>Merek</span> <span class="gal-name font-heading" data-placeholder>Nama model</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20listrik%20biru%20muda" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item" data-brand="volta">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto skuter Volta warna biru tua">
+          <img src="assets/home/images-4-1796978232298200.jpg" alt="Skuter listrik Volta warna biru tua, tampak samping" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground">Volta</span> <span class="gal-name font-heading" data-placeholder>Nama model</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20Volta%20biru%20tua" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item gal-item-wide" data-brand="lainnya">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto skuter listrik futuristik warna biru petrol">
+          <img src="assets/home/images-5-1796978232301063.jpg" alt="Skuter listrik bergaya futuristik warna biru petrol" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground" data-placeholder>Merek</span> <span class="gal-name font-heading" data-placeholder>Nama model</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20listrik%20futuristik%20biru%20petrol" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item" data-brand="viar">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto skuter Viar warna biru">
+          <img src="assets/home/images-7-1796978232309051.jpg" alt="Skuter listrik Viar warna biru" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground">Viar</span> <span class="gal-name font-heading" data-placeholder>Nama model</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20Viar%20biru" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item gal-item-wide" data-brand="lainnya">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto skuter listrik retro warna biru langit">
+          <img src="assets/home/images-8-1796978232313947.jpg" alt="Skuter listrik bergaya retro warna biru langit" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground" data-placeholder>Merek</span> <span class="gal-name font-heading" data-placeholder>Nama model</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20listrik%20retro%20biru%20langit" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item" data-brand="lainnya">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto skuter listrik warna hijau tua">
+          <img src="assets/home/images-9-1796978232316630.jpg" alt="Skuter listrik sporty warna hijau tua metalik" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground" data-placeholder>Merek</span> <span class="gal-name font-heading" data-placeholder>Nama model</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20listrik%20hijau%20tua" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+      <li class="gal-item gal-item-wide" data-brand="volta">
+        <button type="button" class="gal-open bg-background" aria-label="Perbesar foto skuter Volta warna abu-abu">
+          <img src="assets/home/images-1796978232319748.jpg" alt="Skuter listrik Volta warna abu-abu, tampak depan" class="gal-img" loading="lazy">
+        </button>
+        <div class="gal-cap">
+          <p><span class="text-sm text-muted-foreground">Volta</span> <span class="gal-name font-heading" data-placeholder>Nama model</span></p>
+          <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20Volta%20abu-abu" data-placeholder target="_blank" rel="noopener noreferrer" class="gal-link">Tanya unit ini</a>
+        </div>
+      </li>
+    </ul>
+    <p class="gal-empty text-muted-foreground" hidden>Belum ada foto untuk merek ini.</p>
+    <dialog class="gal-lightbox bg-background text-foreground" aria-label="Foto diperbesar">
+      <figure class="gal-lb-fig">
+        <img src="assets/home/images-1-1796978232280954.jpg" alt="" class="gal-lb-img">
+        <figcaption class="gal-lb-cap font-heading"></figcaption>
+      </figure>
+      <div class="gal-lb-bar">
+        <button type="button" class="gal-lb-btn border border-border" data-lb="prev" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="gal-lb-btn border border-border" data-lb="next" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <button type="button" class="gal-lb-btn gal-lb-close border border-border" data-lb="close" aria-label="Tutup"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      </div>
+    </dialog>
+  </div>
+</section>
+    <section id="angka" data-section-key="angka" data-component-type="stats" class="vr-band" data-section-id="sec-cac4a8e1-98bd-4352-b047-1cdc92e6feb6">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 angka-wrap">
+    <h2 class="angka-title font-heading">Empat hal yang Anda dapat sejak hari pertama.</h2>
+    <dl class="angka-grid">
+      <div class="angka-item">
+        <dt class="angka-num font-heading">7</dt>
+        <dd class="angka-label">merek skuter listrik di satu showroom</dd>
+      </div>
+      <div class="angka-item">
+        <dt class="angka-num font-heading">Rp1 jt</dt>
+        <dd class="angka-label">DP mulai dari, lewat leasing</dd>
+      </div>
+      <div class="angka-item">
+        <dt class="angka-num font-heading">1 th</dt>
+        <dd class="angka-label">servis gratis di bengkel VoltRide</dd>
+      </div>
+      <div class="angka-item">
+        <dt class="angka-num font-heading">Rp0</dt>
+        <dd class="angka-label">biaya test ride, tanpa wajib beli</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+    <section id="hemat" data-section-key="hemat" data-component-type="calculator" class="bg-muted text-foreground" data-section-id="sec-a81be483-4343-4114-9b3b-55d2e9af6dad">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 hemat-wrap">
+    <div class="hemat-intro">
+      <h2 class="hemat-title font-heading">Hitung sendiri berapa yang Anda hemat.</h2>
+      <p class="text-muted-foreground hemat-copy">Isi jarak tempuh harian Anda. Angka di bawah adalah estimasi dan bisa Anda ubah sesuai harga bensin dan tarif listrik di rumah.</p>
+      <form class="hemat-form" novalidate>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Jarak per hari (km)</span>
+          <input type="number" name="km" value="30" min="0" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Hari berkendara per bulan</span>
+          <input type="number" name="hari" value="26" min="0" max="31" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Harga bensin per liter (Rp)</span>
+          <input type="number" name="bbm" value="10000" min="0" step="100" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Motor bensin, km per liter</span>
+          <input type="number" name="kml" value="40" min="0" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Tarif listrik per kWh (Rp)</span>
+          <input type="number" name="pln" value="1445" min="0" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Skuter listrik, km per kWh</span>
+          <input type="number" name="kmk" value="30" min="0" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+      </form>
+    </div>
+    <div class="hemat-result bg-background" aria-live="polite">
+      <p class="text-sm text-muted-foreground">Perkiraan hemat per bulan</p>
+      <p class="hemat-big font-heading" data-out="hemat">Rp157.430</p>
+      <dl class="hemat-compare border-t border-border">
+        <div><dt class="text-sm text-muted-foreground">Biaya bensin</dt><dd class="hemat-val font-heading" data-out="bensin">Rp195.000</dd></div>
+        <div><dt class="text-sm text-muted-foreground">Biaya ngecas</dt><dd class="hemat-val font-heading" data-out="listrik">Rp37.570</dd></div>
+        <div><dt class="text-sm text-muted-foreground">Hemat per tahun</dt><dd class="hemat-val font-heading" data-out="tahun">Rp1.889.160</dd></div>
+      </dl>
+      <p class="text-sm text-muted-foreground hemat-note">Belum termasuk ganti oli dan servis mesin bensin yang tidak dibutuhkan skuter listrik.</p>
+      <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20sudah%20hitung%20penghematannya%20dan%20mau%20test%20ride" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn bg-primary text-primary-foreground">Booking test ride</a>
+    </div>
+  </div>
+</section>
+    <section id="harga" data-section-key="harga" data-component-type="pricing" class="bg-background text-foreground" data-section-id="sec-b1524401-6b47-4811-bbea-0f20f94f3ff7">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 harga-wrap">
+    <div class="harga-head">
+      <h2 class="harga-title font-heading">Daftar harga OTR Bandung.</h2>
+      <p class="text-muted-foreground harga-sub">Klik tanya cicilan, kami kirim simulasi DP dan angsuran lewat WhatsApp.</p>
+    </div>
+    <ul class="harga-list border-t border-border">
+      <li class="harga-row border-b border-border">
+        <span class="harga-brand text-sm text-muted-foreground">Polytron</span>
+        <span class="harga-model font-heading">Fox-R</span>
+        <span class="harga-price font-heading" data-placeholder>Rp XX.XXX.XXX</span>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20harga%20dan%20cicilan%20Polytron%20Fox-R" data-placeholder target="_blank" rel="noopener noreferrer" class="harga-link text-foreground">Tanya cicilan</a>
+      </li>
+      <li class="harga-row harga-row-pick bg-primary text-primary-foreground">
+        <span class="harga-brand text-sm">Alva <span class="harga-tag">Pilihan kami</span></span>
+        <span class="harga-model font-heading">Cervo</span>
+        <span class="harga-price font-heading" data-placeholder>Rp XX.XXX.XXX</span>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20harga%20dan%20cicilan%20Alva%20Cervo" data-placeholder target="_blank" rel="noopener noreferrer" class="harga-link">Tanya cicilan</a>
+      </li>
+      <li class="harga-row border-b border-border">
+        <span class="harga-brand text-sm text-muted-foreground">United E-Motor</span>
+        <span class="harga-model font-heading">T1800</span>
+        <span class="harga-price font-heading" data-placeholder>Rp XX.XXX.XXX</span>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20harga%20dan%20cicilan%20United%20T1800" data-placeholder target="_blank" rel="noopener noreferrer" class="harga-link text-foreground">Tanya cicilan</a>
+      </li>
+      <li class="harga-row border-b border-border">
+        <span class="harga-brand text-sm text-muted-foreground">Gesits</span>
+        <span class="harga-model font-heading">G1</span>
+        <span class="harga-price font-heading" data-placeholder>Rp XX.XXX.XXX</span>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20harga%20dan%20cicilan%20Gesits%20G1" data-placeholder target="_blank" rel="noopener noreferrer" class="harga-link text-foreground">Tanya cicilan</a>
+      </li>
+      <li class="harga-row border-b border-border">
+        <span class="harga-brand text-sm text-muted-foreground">Honda</span>
+        <span class="harga-model font-heading">EM1 e:</span>
+        <span class="harga-price font-heading" data-placeholder>Rp XX.XXX.XXX</span>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20harga%20dan%20cicilan%20Honda%20EM1%20e%3A" data-placeholder target="_blank" rel="noopener noreferrer" class="harga-link text-foreground">Tanya cicilan</a>
+      </li>
+      <li class="harga-row border-b border-border">
+        <span class="harga-brand text-sm text-muted-foreground">Yadea</span>
+        <span class="harga-model font-heading" data-placeholder>Nama model</span>
+        <span class="harga-price font-heading" data-placeholder>Rp XX.XXX.XXX</span>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20harga%20dan%20cicilan%20skuter%20Yadea" data-placeholder target="_blank" rel="noopener noreferrer" class="harga-link text-foreground">Tanya cicilan</a>
+      </li>
+      <li class="harga-row border-b border-border">
+        <span class="harga-brand text-sm text-muted-foreground">Selis</span>
+        <span class="harga-model font-heading" data-placeholder>Nama model</span>
+        <span class="harga-price font-heading" data-placeholder>Rp XX.XXX.XXX</span>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20harga%20dan%20cicilan%20skuter%20Selis" data-placeholder target="_blank" rel="noopener noreferrer" class="harga-link text-foreground">Tanya cicilan</a>
+      </li>
+    </ul>
+    <p class="text-sm text-muted-foreground harga-foot">Bayar tunai, transfer bank, QRIS, atau kredit lewat Adira, FIF dan BAF dengan DP mulai Rp1 juta. Mau beli online? Kami juga ada di <a href="https://www.tokopedia.com" data-placeholder target="_blank" rel="noopener noreferrer" class="underline text-foreground">Tokopedia</a> dan <a href="https://shopee.co.id" data-placeholder target="_blank" rel="noopener noreferrer" class="underline text-foreground">Shopee</a>.</p>
+  </div>
+</section>
+    <section id="pernyataan" data-section-key="pernyataan" data-component-type="statement" class="bg-primary text-primary-foreground" data-section-id="sec-2af486fe-0389-41a4-bc75-cc16c601ae6b">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 stm-wrap">
+    <p class="text-sm stm-label">Kenapa kami mulai dari test ride</p>
+    <p class="stm-text font-heading">Motor yang tepat adalah motor yang sudah Anda coba sendiri di jalan.</p>
+  </div>
+</section>
+    <section id="cara" data-section-key="cara" data-component-type="steps" class="bg-background text-foreground" data-section-id="sec-d27b8994-575b-44a1-9aef-bfa49be700df">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 cara-wrap">
+    <h2 class="cara-title font-heading">Dari chat sampai motor di garasi.</h2>
+    <ol class="cara-list">
+      <li class="cara-step">
+        <span class="cara-num font-heading" aria-hidden="true">01</span>
+        <h3 class="cara-step-title font-heading">Chat WhatsApp</h3>
+        <p class="text-muted-foreground">Sebutkan model yang ingin dicoba dan pilih jadwal datang.</p>
+      </li>
+      <li class="cara-step">
+        <span class="cara-num font-heading" aria-hidden="true">02</span>
+        <h3 class="cara-step-title font-heading">Test ride gratis</h3>
+        <p class="text-muted-foreground">Coba beberapa merek berturut-turut di showroom. Bawa SIM C Anda.</p>
+      </li>
+      <li class="cara-step">
+        <span class="cara-num font-heading" aria-hidden="true">03</span>
+        <h3 class="cara-step-title font-heading">Pilih cara bayar</h3>
+        <p class="text-muted-foreground">Tunai, transfer, QRIS, atau cicilan dengan DP mulai Rp1 juta.</p>
+      </li>
+      <li class="cara-step">
+        <span class="cara-num font-heading" aria-hidden="true">04</span>
+        <h3 class="cara-step-title font-heading">Motor diantar</h3>
+        <p class="text-muted-foreground">Gratis ke alamat Anda di Bandung Raya, siap dipakai.</p>
+      </li>
+    </ol>
+    <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20mulai%20booking%20test%20ride" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn bg-primary text-primary-foreground">Mulai dari langkah 01</a>
+  </div>
+</section>
+    <section id="jaminan" data-section-key="jaminan" data-component-type="bento" class="bg-muted text-foreground" data-section-id="sec-d8f1f1d4-e792-4a85-beb5-fef484c4bf2b">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 jam-wrap">
+    <h2 class="jam-title font-heading">Setelah beli, kami tetap di sini.</h2>
+    <div class="jam-grid">
+      <article class="jam-cell jam-a vr-band">
+        <svg class="jam-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        <h3 class="jam-big font-heading">Bengkel sendiri, di showroom yang sama.</h3>
+        <p class="jam-copy">Servis, cek baterai dan suku cadang ditangani tim VoltRide. Anda tidak perlu mencari bengkel lain.</p>
+      </article>
+      <article class="jam-cell jam-b bg-background">
+        <p class="jam-num font-heading">1 tahun</p>
+        <p class="text-muted-foreground">servis gratis untuk setiap skuter yang dibeli di VoltRide.</p>
+      </article>
+      <article class="jam-cell jam-c bg-background">
+        <h3 class="jam-mid font-heading">Cicilan lewat Adira, FIF, BAF</h3>
+        <p class="text-muted-foreground">DP mulai Rp1 juta. Simulasi angsuran kami kirim lewat WhatsApp.</p>
+      </article>
+      <article class="jam-cell jam-d bg-background">
+        <h3 class="jam-mid font-heading">Antar gratis se-Bandung Raya</h3>
+        <p class="text-muted-foreground">Motor sampai di rumah Anda, sudah dicek dan siap jalan.</p>
+      </article>
+      <article class="jam-cell jam-e bg-background">
+        <h3 class="jam-mid font-heading">Bayar sesuai kebiasaan Anda</h3>
+        <ul class="jam-pay">
+          <li class="border border-border">Tunai</li>
+          <li class="border border-border">Transfer bank</li>
+          <li class="border border-border">QRIS</li>
+          <li class="border border-border">Leasing</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+    <section id="faq" data-section-key="faq" data-component-type="faq" class="bg-background text-foreground" data-section-id="sec-a00dc9f9-bf85-4162-850f-32b4dcdf38ae">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 faq-wrap">
+    <div class="faq-side">
+      <h2 class="faq-title font-heading">Yang sering ditanyakan.</h2>
+      <p class="text-muted-foreground">Pertanyaan lain? Tim kami membalas WhatsApp setiap hari pada jam buka.</p>
+      <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20punya%20pertanyaan" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn vr-btn-ghost border border-border text-foreground">Tanya lewat WhatsApp</a>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item border-b border-border">
+        <summary class="faq-q font-heading">Apakah test ride dikenakan biaya?</summary>
+        <p class="faq-a text-muted-foreground">Tidak. Test ride gratis dan tidak ada kewajiban membeli. Cukup bawa SIM C dan booking jadwal lewat WhatsApp.</p>
+      </details>
+      <details class="faq-item border-b border-border">
+        <summary class="faq-q font-heading">Bisa dicas di rumah dengan listrik biasa?</summary>
+        <p class="faq-a text-muted-foreground">Sebagian besar model bisa dicas dari stopkontak rumah. Saat test ride, kami bantu cek kecocokan daya listrik rumah Anda dengan model yang dipilih.</p>
+      </details>
+      <details class="faq-item border-b border-border">
+        <summary class="faq-q font-heading">Berapa lama sekali ngecas sampai penuh?</summary>
+        <p class="faq-a text-muted-foreground">Berbeda di tiap merek dan kapasitas baterai. Tim kami menjelaskan waktu ngecas dan jarak tempuh tiap model sebelum Anda memutuskan.</p>
+      </details>
+      <details class="faq-item border-b border-border">
+        <summary class="faq-q font-heading">Bagaimana cara kredit dan apa syaratnya?</summary>
+        <p class="faq-a text-muted-foreground">Kredit lewat Adira, FIF atau BAF dengan DP mulai Rp1 juta. Daftar dokumen dan simulasi angsuran kami kirim lewat WhatsApp.</p>
+      </details>
+      <details class="faq-item border-b border-border">
+        <summary class="faq-q font-heading">Kalau ada kerusakan setelah beli?</summary>
+        <p class="faq-a text-muted-foreground">Bawa ke bengkel VoltRide di showroom. Servis gratis berlaku 1 tahun untuk setiap skuter yang dibeli di sini.</p>
+      </details>
+      <details class="faq-item border-b border-border">
+        <summary class="faq-q font-heading">Saya di luar Bandung, bisa beli?</summary>
+        <p class="faq-a text-muted-foreground">Bisa lewat Tokopedia, Shopee atau WhatsApp. Antar gratis berlaku untuk Bandung Raya; untuk kota lain, hubungi kami untuk ongkos kirimnya.</p>
+      </details>
+    </div>
+  </div>
+</section>
+    <section id="ajakan" data-section-key="ajakan" data-component-type="cta" class="bg-background" data-section-id="sec-dcb78d56-3e93-4b70-ab29-1a63e7ee1e69">
+  <div class="cta-card">
+    <div class="cta-media" aria-hidden="true">
+      <img src="assets/home/5a4f7699-482d-4f8a-8f53-dbd438979fa5-1796982314579288.png" alt="" class="cta-bg" loading="lazy">
+      <div class="cta-shade"></div>
+    </div>
+    <div class="cta-inner mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <p class="cta-label text-sm">Test ride gratis, tanpa wajib beli</p>
+      <h2 class="cta-title font-heading">Coba dulu, baru putuskan.</h2>
+      <p class="cta-copy">Pilih jadwal lewat WhatsApp. Kami siapkan model yang ingin Anda coba, Anda tinggal datang dan berkendara.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20booking%20test%20ride%20skuter%20listrik" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn cta-btn bg-primary text-primary-foreground">
+          Booking test ride
+          <svg class="cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="cta-hours text-sm">Showroom buka setiap hari, 09.00–20.00</p>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="lokasi" data-section-key="lokasi" data-component-type="contact" class="bg-background text-foreground" data-section-id="sec-f42fc11c-2045-4708-ba1c-92467d2309d8">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 lok-wrap">
+    <div class="lok-main">
+      <h2 class="lok-title font-heading">Mampir ke showroom.</h2>
+      <p class="lok-addr font-heading" data-placeholder>Jl. Contoh No. 00, Bandung</p>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=VoltRide%20Bandung" data-placeholder target="_blank" rel="noopener noreferrer" class="lok-map bg-muted">
+        <span class="lok-map-title font-heading">Buka di Google Maps</span>
+        <span class="text-sm text-muted-foreground">Petunjuk arah ke showroom VoltRide</span>
+      </a>
+    </div>
+    <div class="lok-side">
+      <table class="lok-hours">
+        <caption class="text-sm text-muted-foreground">Jam buka</caption>
+        <tbody>
+          <tr class="border-b border-border"><th scope="row">Senin–Jumat</th><td>09.00–20.00</td></tr>
+          <tr class="border-b border-border"><th scope="row">Sabtu</th><td>09.00–20.00</td></tr>
+          <tr class="border-b border-border"><th scope="row">Minggu &amp; libur</th><td>09.00–20.00</td></tr>
+        </tbody>
+      </table>
+      <div class="lok-actions">
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20lokasi%20showroom" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn bg-primary text-primary-foreground">Chat WhatsApp</a>
+        <a href="tel:+62XXXXXXXXXX" data-placeholder class="vr-btn vr-btn-ghost border border-border text-foreground">Telepon showroom</a>
+      </div>
+      <p class="text-sm text-muted-foreground">Belanja online: <a href="https://www.tokopedia.com" data-placeholder target="_blank" rel="noopener noreferrer" class="underline text-foreground">Tokopedia</a> dan <a href="https://shopee.co.id" data-placeholder target="_blank" rel="noopener noreferrer" class="underline text-foreground">Shopee</a>.</p>
+    </div>
+  </div>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <footer class="w-full border-t border-border bg-background text-foreground font-sans">
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <div class="flex flex-col gap-4">
+        <a href="#hero" data-slot="brand-logo" class="flex items-center gap-3">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">V</div>
+      <span class="text-lg font-heading font-bold tracking-tight">VoltRide</span></span>
+    </a>
+        <p class="text-sm leading-relaxed text-muted-foreground max-w-xs">Showroom skuter listrik multi-merek di Bandung. Bandingkan, coba, lalu bawa pulang dengan cicilan ringan.</p>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="text-sm font-semibold text-foreground">Jelajahi</p>
+        <a href="#model" class="text-sm text-muted-foreground hover:text-foreground">Model unggulan</a>
+        <a href="#hemat" class="text-sm text-muted-foreground hover:text-foreground">Hitung penghematan</a>
+        <a href="#harga" class="text-sm text-muted-foreground hover:text-foreground">Daftar harga</a>
+        <a href="#faq" class="text-sm text-muted-foreground hover:text-foreground">Tanya jawab</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="text-sm font-semibold text-foreground">Belanja online</p>
+        <a href="https://www.tokopedia.com" data-placeholder target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground hover:text-foreground">Tokopedia</a>
+        <a href="https://shopee.co.id" data-placeholder target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground hover:text-foreground">Shopee</a>
+        <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20mau%20tanya%20skuter%20listrik" data-placeholder target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground hover:text-foreground">WhatsApp</a>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="text-sm font-semibold text-foreground">Showroom</p>
+        <p class="text-sm text-muted-foreground" data-placeholder>Jl. Contoh No. 00, Bandung</p>
+        <p class="text-sm text-muted-foreground">Setiap hari 09.00–20.00</p>
+        <p class="text-sm text-muted-foreground">Tunai, transfer, QRIS, leasing</p>
+      </div>
+    </div>
+    <p class="mt-12 border-t border-border pt-6 text-xs text-muted-foreground">© 2026 VoltRide Bandung</p>
+  </div>
+</footer>
+  </div>
+</body>
+</html>

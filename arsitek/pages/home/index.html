@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Saltline Builders</title>
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(1 0 0);--foreground:oklch(0.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(0.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--muted-foreground:oklch(0.556 0 0);--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--border:oklch(0 0 0 / 7%);--input:oklch(0 0 0 / 7%);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}.dark{--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card:oklch(0.205 0 0);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.205 0 0);--popover-foreground:oklch(0.985 0 0);--muted:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--border:oklch(1 0 0 / 7%);--input:oklch(1 0 0 / 7%);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="light"]{--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="dark"]{--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&amp;display=swap">
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="relative w-full z-40 bg-background border-b border-border transition-all data-[alignment=right]:[&_nav]:justify-between [&_.nav-links]:justify-end data-[link-size=small]:[&_nav_a]:text-xs data-[link-size=small]:[&_nav_a]:py-1 data-[link-size=small]:[&_nav_a]:px-2 [&_[data-theme-toggle]]:hidden" data-behavior="static" data-link-size="small" data-alignment="right">
+    <nav class="pointer-events-none fixed inset-x-0 top-[18px] z-50 flex justify-center max-[820px]:top-3 portrait:top-3">
+  <div class="salt-pill pointer-events-auto flex items-center gap-1 whitespace-nowrap rounded-full border border-[rgba(242,238,232,0.14)] bg-[rgba(30,25,21,0.94)] py-[5px] pl-[14px] pr-[5px] text-[12.5px] text-[#F2EEE8] max-[820px]:text-[11px] portrait:text-[11px]">
+    <a href="#hero" data-slot="brand-logo" aria-label="Saltline Builders" class="mr-[14px] flex shrink-0 items-center max-[820px]:mr-1 portrait:mr-1">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">S</div>
+      <span class="text-lg font-heading font-bold tracking-tight">Saltline Builders</span></span>
+    </a>
+    <div class="nav-links flex items-center gap-1">
+      <a href="#process" data-nav-id="l1" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Process</a>
+      <a href="#proof" data-nav-id="l2" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Services</a>
+      <a href="#gallery" data-nav-id="l3" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Projects</a>
+      <a href="#band" data-nav-id="l4" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">FAQ</a>
+    </div>
+    <a href="#band" class="ml-2 rounded-full bg-[#F2EEE8] px-[15px] py-[7px] font-medium text-[#2A211B] max-[820px]:ml-1 max-[820px]:px-[11px] portrait:px-[11px]">Get a quote</a>
+    <div id="mobile-menu" class="hidden">
+    <a href="#process" data-nav-id="l1" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Process</a>
+    <a href="#proof" data-nav-id="l2" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Services</a>
+    <a href="#gallery" data-nav-id="l3" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Projects</a>
+    <a href="#band" data-nav-id="l4" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">FAQ</a>
+  </div>
+    <button type="button" data-action="toggle-mobile-menu" aria-label="Toggle mobile menu" class="hidden"></button>
+    <button type="button" data-theme-toggle="true" aria-label="Toggle theme" class="hidden"><svg class="hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"></circle></svg><svg class="block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button>
+  </div>
+</nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="hero" data-section-key="hero" data-component-type="hero" data-section-id="sec-2b58eaac-f2b8-41d4-af82-81cf953ce845">
+  <div class="stick">
+    <div class="media">
+      <img id="heroPlate" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261211_091429_cd32b187-b886-487e-a3bd-445c4f4c09cf.png&amp;w=2560&amp;q=85" alt="Pencil and wash sketch of a concrete villa under construction on a sea cliff">
+      <video id="heroVid" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261211_103652_486a9bb0-be56-46eb-802b-06dc5a156977.mp4" muted playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <canvas id="heroCv" aria-hidden="true"></canvas>
+    </div>
+    <div class="scrimL"></div>
+    <div class="scrim"></div>
+
+    <div class="copy copyA">
+      <p class="s fadeup">Custom homes, built for coastal living. Timeless design, natural materials, and a commitment to lasting quality.</p>
+      <h1 class="split">
+        <span class="hl l1">Walls of stone</span>
+        <span class="hl l2">and open sea —</span>
+      </h1>
+    </div>
+
+    <div class="copy copyB">
+      <p class="s fadeup">From first survey to final handover, one team builds your home on the cliff edge and stands behind it for decades.</p>
+      <h2 class="split">
+        <span class="hl l1">— and a home</span>
+        <span class="hl l2">that's built to stay.</span>
+      </h2>
+      <div class="cta fadeup">
+        <a class="btn" href="#band">Request a quote</a>
+        <a class="see" href="#gallery">See our work</a>
+      </div>
+    </div>
+
+    <canvas class="cells" id="cells" aria-hidden="true"></canvas>
+  </div>
+</section>
+    <section id="proof" data-section-key="proof" data-component-type="stats" data-section-id="sec-1e1fecf5-529f-4763-a357-a6dda6b12a1c">
+  <div class="top">
+    <h2 class="rv">
+      <span class="ln"><span>Built, signed off,</span></span>
+      <span class="ln dim"><span>and standing <em>today.</em></span></span>
+    </h2>
+    <p class="fadeup">A cross-section of recent work on the coast — private villas, terraced retreats and restorations. Every project is real, every figure is the contract value as signed.</p>
+  </div>
+  <div class="stats">
+    <div class="cell fadeup"><b>€24,000,000+</b><span>Value delivered</span></div>
+    <div class="cell fadeup"><b>140+</b><span>Homes completed</span></div>
+    <div class="cell fadeup"><b>22 yrs</b><span>On the coast</span></div>
+    <div class="cell fadeup"><b>98%</b><span>On-time handover</span></div>
+  </div>
+</section>
+    <section id="gallery" data-section-key="gallery" data-component-type="gallery" data-section-id="sec-5ffabb9f-743e-4bbd-a7a8-c927af362dd0">
+  <div class="stick">
+    <div class="track">
+      <article class="slide">
+        <div class="txt">
+          <p class="eyebrow">Project 01 / 04</p>
+          <h3><span>Cliff</span><span>House</span></h3>
+          <hr>
+          <p class="eyebrow">Project value</p>
+          <p class="val">€2,140,000</p>
+          <p class="desc">A modern coastal villa with panoramic sea views, natural textures and seamless indoor-outdoor living on a dramatic clifftop site.</p>
+          <a class="more eyebrow" href="#band">View project →</a>
+        </div>
+        <div class="card" data-col="0" data-row="0"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261211_091400_d96c2f2d-88e6-4e09-8dca-34af356060e3.png&amp;w=1600&amp;q=85" alt="Cliff House, a modern coastal villa"></div>
+      </article>
+      <article class="slide">
+        <div class="txt">
+          <p class="eyebrow">Project 02 / 04</p>
+          <h3><span>Sun</span><span>Terrace</span></h3>
+          <hr>
+          <p class="eyebrow">Project value</p>
+          <p class="val">€3,480,000</p>
+          <p class="desc">A low limestone house stepping down the headland, built around an infinity pool that faces the evening sun.</p>
+          <a class="more eyebrow" href="#band">View project →</a>
+        </div>
+        <div class="card" data-col="1" data-row="0"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261211_091400_d96c2f2d-88e6-4e09-8dca-34af356060e3.png&amp;w=1600&amp;q=85" alt="Sun Terrace, a limestone house with an infinity pool"></div>
+      </article>
+      <article class="slide">
+        <div class="txt">
+          <p class="eyebrow">Project 03 / 04</p>
+          <h3><span>Olive</span><span>Steps</span></h3>
+          <hr>
+          <p class="eyebrow">Project value</p>
+          <p class="val">€1,760,000</p>
+          <p class="desc">Two stacked whitewashed floors with deep shaded balconies, set among old olive trees and dry-stone terraces.</p>
+          <a class="more eyebrow" href="#band">View project →</a>
+        </div>
+        <div class="card" data-col="0" data-row="1"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261211_091400_d96c2f2d-88e6-4e09-8dca-34af356060e3.png&amp;w=1600&amp;q=85" alt="Olive Steps, two whitewashed floors among olive trees"></div>
+      </article>
+      <article class="slide">
+        <div class="txt">
+          <p class="eyebrow">Project 04 / 04</p>
+          <h3><span>Cypress</span><span>Court</span></h3>
+          <hr>
+          <p class="eyebrow">Project value</p>
+          <p class="val">€1,290,000</p>
+          <p class="desc">A quiet courtyard villa with blue-grey shutters and hand-laid stone walls, restored and extended for a family.</p>
+          <a class="more eyebrow" href="#band">View project →</a>
+        </div>
+        <div class="card" data-col="1" data-row="1"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261211_091400_d96c2f2d-88e6-4e09-8dca-34af356060e3.png&amp;w=1600&amp;q=85" alt="Cypress Court, a courtyard villa with stone walls"></div>
+      </article>
+    </div>
+    <button type="button" class="arrow prev" aria-label="Previous project"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.5 4 6.5 10l6 6"></path></svg></button>
+    <button type="button" class="arrow next" aria-label="Next project"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7.5 4l6 6-6 6"></path></svg></button>
+    <div class="prog"><i></i></div>
+  </div>
+</section>
+    <section id="process" data-section-key="process" data-component-type="process" data-section-id="sec-255c6561-e3d6-4de1-8b34-decf56cefe1d">
+  <div class="intro">
+    <h2 class="rv">
+      <span class="ln"><span>A skeleton becomes a home,</span></span>
+      <span class="ln dim"><span>one careful <em>stage at a time.</em></span></span>
+    </h2>
+    <p class="fadeup">We plan, build and finish in-house, so every stage is handed to the next by the same people who will hand you the keys.</p>
+  </div>
+  <div class="proc">
+    <div class="stages">
+      <div class="stage" data-col="0" data-row="0" data-cap="Site survey 2022">
+        <div class="badge fadeup"><b>01</b><span>Stage / Design</span></div>
+        <h3 class="rv"><span class="ln"><span>It starts on paper,</span></span><span class="ln"><span>not on the cliff.</span></span></h3>
+        <p class="fadeup">Surveys, structure and permits come first. We draw the house around the rock, the wind and the view before a single stake goes in.</p>
+        <ul class="fadeup"><li>Site survey</li><li>Design &amp; permits</li><li>Fixed price</li></ul>
+      </div>
+      <div class="stage" data-col="1" data-row="0" data-cap="Shell complete 2023">
+        <div class="badge fadeup"><b>02</b><span>Stage / Structure</span></div>
+        <h3 class="rv"><span class="ln"><span>We get the bones</span></span><span class="ln"><span>right first.</span></span></h3>
+        <p class="fadeup">Foundations anchored into the limestone, a concrete frame poured in stages and inspected at every floor.</p>
+        <ul class="fadeup"><li>Foundations</li><li>Concrete frame</li><li>Roof &amp; shell</li></ul>
+      </div>
+      <div class="stage" data-col="0" data-row="1" data-cap="Completed 2024">
+        <div class="badge fadeup"><b>03</b><span>Stage / Build</span></div>
+        <h3 class="rv"><span class="ln"><span>From foundation</span></span><span class="ln"><span>to final detail.</span></span></h3>
+        <p class="fadeup">We manage every stage with precision and care — from site preparation and structural work to finishes that bring your home to life.</p>
+        <ul class="fadeup"><li>Structure &amp; shell</li><li>Interiors &amp; finishes</li><li>Final handover</li></ul>
+      </div>
+      <div class="stage" data-col="1" data-row="1" data-cap="Handed over 2024">
+        <div class="badge fadeup"><b>04</b><span>Stage / Handover</span></div>
+        <h3 class="rv"><span class="ln"><span>Done means</span></span><span class="ln"><span>signed off.</span></span></h3>
+        <p class="fadeup">Snagging closed, certificates filed, keys handed over — and a ten-year structural warranty that starts the day you move in.</p>
+        <ul class="fadeup"><li>Snagging &amp; sign-off</li><li>Certificates &amp; docs</li><li>Warranty &amp; aftercare</li></ul>
+      </div>
+    </div>
+    <div class="pcol">
+      <div class="pcard">
+        <div class="lay" data-col="0" data-row="0"><img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261211_091403_907c1310-d2e2-4d83-9f67-623cd096170e.png&amp;w=1600&amp;q=85" alt="Cliff House at each build stage"></div>
+        <div class="cap"><span>Cliff House</span><span class="capline">Completed 2024</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="band" data-section-key="band" data-component-type="cta" data-section-id="sec-dd385d7a-2376-4d6c-a2ff-ea12842482c9">
+  <div class="strip"></div>
+  <div class="frame">
+    <img class="img" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261211_091407_3a5e19ff-1859-45a5-9215-a92b39bdf22b.png&amp;w=2560&amp;q=85" alt="The finished Cliff House above the sea">
+    <div class="shade"></div>
+    <div class="wash"></div>
+    <h2 class="rv">
+      <span class="ln"><span>Cliff House</span></span>
+      <span class="ln"><span>Built for a higher life</span></span>
+    </h2>
+    <div class="st fadeup"><b>140+</b><span>HOMES COMPLETED</span></div>
+  </div>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <footer class="hidden"></footer>
+  </div>
+</body>
+</html>

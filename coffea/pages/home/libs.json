@@ -1,0 +1,12 @@
+[
+  {
+    "name": "google-fonts",
+    "version": "css2",
+    "css": "https://fonts.googleapis.com/css2?family=Rammetto+One&family=Outfit:wght@500&family=DM+Sans:wght@400;500;700&display=swap"
+  },
+  {
+    "name": "lenis",
+    "version": "1.1.13",
+    "js": "https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"
+  }
+]

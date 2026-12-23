@@ -1,0 +1,17 @@
+[
+  {
+    "name": "google-fonts",
+    "version": "css2",
+    "css": "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,700..900&family=Instrument+Serif:ital@1&family=Inter:wght@400&family=DM+Mono:wght@400;500&display=swap"
+  },
+  {
+    "name": "lenis",
+    "version": "1.1.20",
+    "js": "https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"
+  },
+  {
+    "name": "mp4box",
+    "version": "0.5.2",
+    "js": "https://cdn.jsdelivr.net/npm/mp4box@0.5.2/dist/mp4box.all.min.js"
+  }
+]

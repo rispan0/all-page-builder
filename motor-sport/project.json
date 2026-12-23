@@ -1,0 +1,48 @@
+{
+  "id": "proj-1797611074841",
+  "name": "HalvenMotos",
+  "slug": "motor-sport",
+  "logo": null,
+  "palette": "slate-neutral",
+  "typeface": "geist",
+  "created_at": "2026-12-18T16:24:34.841923100+00:00",
+  "updated_at": "2026-12-18T16:31:42.459316700+00:00",
+  "layout": {
+    "id": "lay-1797611074842",
+    "link_size": "medium",
+    "show_theme_toggle": true,
+    "nav_alignment": "right",
+    "navbar_behavior": "static",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": null,
+    "transparent_json": null,
+    "created_at": "2026-12-18T16:24:34.841923100+00:00",
+    "updated_at": "2026-12-21T03:16:54.002593900+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1797611074842",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-18T16:24:34.841923100+00:00",
+      "updated_at": "2026-12-18T16:24:34.841923100+00:00",
+      "sections": [
+        {
+          "id": "sec-5f6f78bb-e6f9-40dd-9d0f-3440b663997f",
+          "section_key": "hero",
+          "component_type": "hero",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/hero.html",
+          "props_json": null,
+          "created_at": "2026-12-18T16:31:42.204930900+00:00",
+          "updated_at": "2026-12-18T16:35:28.611752700+00:00"
+        }
+      ]
+    }
+  ]
+}

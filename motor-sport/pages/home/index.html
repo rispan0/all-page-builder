@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - HalvenMotos</title>
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(1 0 0);--foreground:oklch(0.145 0 0);--card:oklch(1 0 0);--card-foreground:oklch(0.145 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(0.145 0 0);--muted:oklch(0.97 0 0);--muted-foreground:oklch(0.556 0 0);--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--border:oklch(0 0 0 / 7%);--input:oklch(0 0 0 / 7%);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}.dark{--background:oklch(0.145 0 0);--foreground:oklch(0.985 0 0);--card:oklch(0.205 0 0);--card-foreground:oklch(0.985 0 0);--popover:oklch(0.205 0 0);--popover-foreground:oklch(0.985 0 0);--muted:oklch(0.269 0 0);--muted-foreground:oklch(0.708 0 0);--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--border:oklch(1 0 0 / 7%);--input:oklch(1 0 0 / 7%);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="light"]{--primary:oklch(0.205 0 0);--primary-foreground:oklch(0.985 0 0);--secondary:oklch(0.97 0 0);--secondary-foreground:oklch(0.205 0 0);--accent:oklch(0.97 0 0);--accent-foreground:oklch(0.205 0 0);--ring:oklch(0.205 0 0);--brand-primary:oklch(0.205 0 0);}[data-bg-mode="dark"]{--primary:oklch(0.922 0 0);--primary-foreground:oklch(0.205 0 0);--secondary:oklch(0.269 0 0);--secondary-foreground:oklch(0.985 0 0);--accent:oklch(0.269 0 0);--accent-foreground:oklch(0.985 0 0);--ring:oklch(0.922 0 0);--brand-primary:oklch(0.205 0 0);}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..600&amp;display=swap">
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="relative w-full z-40 bg-background border-b border-border transition-all data-[alignment=right]:[&_nav]:justify-between [&_.nav-links]:justify-end data-[link-size=medium]:[&_nav_a]:text-sm data-[link-size=medium]:[&_nav_a]:py-1.5 data-[link-size=medium]:[&_nav_a]:px-3" data-behavior="static" data-link-size="medium" data-alignment="right">
+    <nav class="w-full bg-background/95 backdrop-blur-md transition-colors border-b border-border">
+  <div class="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+    <a href="/" data-slot="brand-logo" class="flex shrink-0 items-center gap-3 text-decoration-none">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">H</div>
+      <span class="text-lg font-heading font-bold tracking-tight">HalvenMotos</span></span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-links hidden md:flex md:flex-1 md:items-center md:px-8 gap-1.5 font-medium font-sans">
+      <a href="/" data-nav-id="link-1" class="rounded-lg px-3 py-1.5 text-foreground/80 transition-colors hover:bg-accent hover:text-foreground">Home</a>
+      <a href="/about" data-nav-id="link-2" class="rounded-lg px-3 py-1.5 text-foreground/80 transition-colors hover:bg-accent hover:text-foreground">About</a>
+      <a href="/catalog" data-nav-id="link-3" class="rounded-lg px-3 py-1.5 text-foreground/80 transition-colors hover:bg-accent hover:text-foreground">Catalog</a>
+      <a href="/contact" data-nav-id="link-4" class="rounded-lg px-3 py-1.5 text-foreground/80 transition-colors hover:bg-accent hover:text-foreground">Contact</a>
+    </div>
+
+    <!-- Right Actions -->
+    <div class="ml-auto flex shrink-0 items-center gap-2">
+      <button type="button" data-interactive-trigger="true" data-theme-toggle="true" aria-label="Toggle theme" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+        <svg class="hidden h-4 w-4 dark:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg class="block h-4 w-4 dark:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" data-interactive-trigger="true" data-action="toggle-mobile-menu" aria-label="Toggle mobile menu" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-background px-4 pt-2 pb-3 space-y-1 font-sans">
+    <a href="/" data-nav-id="link-1" class="block rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground">Home</a>
+    <a href="/about" data-nav-id="link-2" class="block rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground">About</a>
+    <a href="/catalog" data-nav-id="link-3" class="block rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground">Catalog</a>
+    <a href="/contact" data-nav-id="link-4" class="block rounded-md px-3 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-accent hover:text-foreground">Contact</a>
+  </div>
+</nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="hero" data-section-key="hero" data-component-type="hero" aria-roledescription="carousel" aria-label="HalvenMotos paint colours" data-section-id="sec-5f6f78bb-e6f9-40dd-9d0f-3440b663997f">
+  <div class="hv-dots" aria-hidden="true"></div>
+  <h1 class="hv-word">
+    <span class="hv-sr">Ride out</span>
+    <svg viewBox="0 0 1357 198.5" preserveAspectRatio="none" aria-hidden="true"><text x="0" y="198.5" font-size="283">RIDE OUT</text></svg>
+  </h1>
+  <canvas class="hv-bikes" aria-hidden="true"></canvas>
+  <div class="hv-drag" aria-hidden="true"></div>
+  <div class="hv-nav">
+    <button type="button" class="hv-menu" aria-label="Menu"><svg viewBox="0 0 12 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M0 1.2h12M0 5h12M0 8.8h12"/></svg></button>
+    <p class="hv-logo">HalvenMotos<sup>®</sup></p>
+    <button type="button" class="hv-contact">Contact Now</button>
+  </div>
+  <button type="button" class="hv-arrow hv-prev" aria-label="Previous colour"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M15 8H1.6M7 2.4 1.4 8 7 13.6"/></svg></button>
+  <button type="button" class="hv-arrow hv-next" aria-label="Next colour"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M1 8h13.4M9 2.4 14.6 8 9 13.6"/></svg></button>
+  <div class="hv-panel" role="region" aria-labelledby="hv-spec-title">
+    <div class="hv-head">
+      <h2 id="hv-spec-title">Bike Spec Details</h2>
+      <button type="button" class="hv-full">View Full Specs</button>
+    </div>
+    <ul class="hv-specs">
+      <li>
+        <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 20.5S2 13.4 2 8.6a8 8 0 0 1 16 0c0 4.8-8 11.9-8 11.9z"/><path d="M10 13.6s-4.2-2.2-4.2-5.2a4.2 4.2 0 0 1 8.4 0c0 3-4.2 5.2-4.2 5.2z"/><circle cx="10" cy="8.5" r=".9"/></svg>
+        <dl><dt>Range (per tank)</dt><dd>310 km</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11.5V2.8a8.7 8.7 0 1 1-6.6 3z"/></svg>
+        <dl><dt>Top Speed</dt><dd>299 km/h</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.2 2h7.3l-2.4 6.6h5.2L6.8 20.4l2.1-7.8H3.3z"/></svg>
+        <dl><dt>Acceleration</dt><dd>2.9 seconds</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="11" r="2"/><path d="M10 9C6 7 6.2 2.6 9.4 2.4c3.4-.2 3.5 4 .6 6.6zM12 11c2-4 6.4-3.8 6.6-.6.2 3.4-4 3.5-6.6.6zM10 13c4 2 3.8 6.4.6 6.6-3.4.2-3.5-4-.6-6.6zM8 11c-2 4-6.4 3.8-6.6.6C1.2 8.2 5.4 8.1 8 11z"/></svg>
+        <dl><dt>Cooling</dt><dd>Liquid</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8.6 14.4-6-7.3 4.6-3.8 3.8 4.6 3.8-4.6 4.6 3.8-6 7.3M4.5 9.4l4.6-3.8M17.5 9.4l-4.6-3.8"/><circle cx="11" cy="15.8" r="3.6"/><circle cx="11" cy="15.8" r=".9"/></svg>
+        <dl><dt>Engine Layout</dt><dd>1200 cc V4</dd></dl>
+      </li>
+      <li>
+        <svg viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 12.2V5.6A3.6 3.6 0 0 1 9 2h2a3.6 3.6 0 0 1 3.6 3.6v6.6"/><path d="M5.4 12.2h9.2l2 3.2a1.5 1.5 0 0 1-1.3 2.3H4.7a1.5 1.5 0 0 1-1.3-2.3zM7.4 17.7v2.6M12.6 17.7v2.6"/></svg>
+        <dl><dt>Seat Capacity</dt><dd>2 seats</dd></dl>
+      </li>
+    </ul>
+  </div>
+  <p class="hv-sr hv-status" aria-live="polite"></p>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <div class="w-full border-t border-border bg-background text-foreground transition-colors font-sans">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      <!-- Column 1: Brand Info -->
+      <div class="flex flex-col space-y-4">
+        <a href="/" data-slot="brand-logo" class="flex items-center gap-3 text-decoration-none">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">H</div>
+      <span class="text-lg font-heading font-bold tracking-tight">HalvenMotos</span></span>
+    </a>
+        <p class="text-sm leading-relaxed text-muted-foreground">
+          Solusi digital modern untuk membangun dan mengembangkan kehadiran bisnis online Anda dengan cepat dan terpercaya.
+        </p>
+        <div class="pt-1">
+          <a href="mailto:hello@example.com" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+            hello@example.com
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 2: Navigation Links -->
+      <div class="flex flex-col space-y-4">
+        <h4 class="text-xs font-heading font-semibold uppercase tracking-wider text-primary">
+          Navigasi
+        </h4>
+        <ul class="flex flex-col space-y-2.5">
+          <li>
+            <a href="#" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Produk
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Kategori
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Promo Spesial
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Bantuan &amp; FAQ
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 3: Company Links -->
+      <div class="flex flex-col space-y-4">
+        <h4 class="text-xs font-heading font-semibold uppercase tracking-wider text-primary">
+          Perusahaan
+        </h4>
+        <ul class="flex flex-col space-y-2.5">
+          <li>
+            <a href="#" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Tentang Kami
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Karier
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Syarat &amp; Ketentuan
+            </a>
+          </li>
+          <li>
+            <a href="#" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Kebijakan Privasi
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 4: Social Media Links -->
+      <div class="flex flex-col space-y-4">
+        <h4 class="text-xs font-heading font-semibold uppercase tracking-wider text-primary">
+          Ikuti Kami
+        </h4>
+        <ul class="flex flex-col space-y-2.5">
+          <li>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Instagram
+            </a>
+          </li>
+          <li>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              TikTok
+            </a>
+          </li>
+          <li>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              Twitter / X
+            </a>
+          </li>
+          <li>
+            <a href="https://whatsapp.com" target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground transition-colors hover:text-foreground">
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+  </div>
+</body>
+</html>

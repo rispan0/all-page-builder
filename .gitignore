@@ -1,0 +1,13 @@
+# Local builder database (contains chat history)
+.workspace/
+
+# Auto-generated verification screenshots
+**/.claude/pb-verify/
+
+# Dependencies, secrets, OS files
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

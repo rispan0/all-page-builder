@@ -1,0 +1,45 @@
+<section id="hemat" data-section-key="hemat" data-component-type="calculator" class="bg-muted text-foreground">
+  <div class="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 hemat-wrap">
+    <div class="hemat-intro">
+      <h2 class="hemat-title font-heading">Hitung sendiri berapa yang Anda hemat.</h2>
+      <p class="text-muted-foreground hemat-copy">Isi jarak tempuh harian Anda. Angka di bawah adalah estimasi dan bisa Anda ubah sesuai harga bensin dan tarif listrik di rumah.</p>
+      <form class="hemat-form" novalidate>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Jarak per hari (km)</span>
+          <input type="number" name="km" value="30" min="0" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Hari berkendara per bulan</span>
+          <input type="number" name="hari" value="26" min="0" max="31" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Harga bensin per liter (Rp)</span>
+          <input type="number" name="bbm" value="10000" min="0" step="100" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Motor bensin, km per liter</span>
+          <input type="number" name="kml" value="40" min="0" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Tarif listrik per kWh (Rp)</span>
+          <input type="number" name="pln" value="1445" min="0" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+        <label class="hemat-field">
+          <span class="text-sm font-medium">Skuter listrik, km per kWh</span>
+          <input type="number" name="kmk" value="30" min="0" step="1" inputmode="numeric" class="bg-background border border-border text-foreground">
+        </label>
+      </form>
+    </div>
+    <div class="hemat-result bg-background" aria-live="polite">
+      <p class="text-sm text-muted-foreground">Perkiraan hemat per bulan</p>
+      <p class="hemat-big font-heading" data-out="hemat">Rp157.430</p>
+      <dl class="hemat-compare border-t border-border">
+        <div><dt class="text-sm text-muted-foreground">Biaya bensin</dt><dd class="hemat-val font-heading" data-out="bensin">Rp195.000</dd></div>
+        <div><dt class="text-sm text-muted-foreground">Biaya ngecas</dt><dd class="hemat-val font-heading" data-out="listrik">Rp37.570</dd></div>
+        <div><dt class="text-sm text-muted-foreground">Hemat per tahun</dt><dd class="hemat-val font-heading" data-out="tahun">Rp1.889.160</dd></div>
+      </dl>
+      <p class="text-sm text-muted-foreground hemat-note">Belum termasuk ganti oli dan servis mesin bensin yang tidak dibutuhkan skuter listrik.</p>
+      <a href="https://wa.me/62XXXXXXXXXX?text=Halo%20VoltRide%2C%20saya%20sudah%20hitung%20penghematannya%20dan%20mau%20test%20ride" data-placeholder target="_blank" rel="noopener noreferrer" class="vr-btn bg-primary text-primary-foreground">Booking test ride</a>
+    </div>
+  </div>
+</section>

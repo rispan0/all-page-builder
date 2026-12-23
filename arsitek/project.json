@@ -1,0 +1,92 @@
+{
+  "id": "proj-1797586511942",
+  "name": "Saltline Builders",
+  "slug": "arsitek",
+  "logo": null,
+  "palette": "slate-neutral",
+  "typeface": "geist",
+  "created_at": "2026-12-18T09:35:11.942183700+00:00",
+  "updated_at": "2026-12-18T09:37:16.622412300+00:00",
+  "layout": {
+    "id": "lay-1797586511942",
+    "link_size": "small",
+    "show_theme_toggle": false,
+    "nav_alignment": "right",
+    "navbar_behavior": "static",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": "[{\"id\":\"l1\",\"label\":\"Process\",\"url\":\"#process\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l2\",\"label\":\"Services\",\"url\":\"#proof\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l3\",\"label\":\"Projects\",\"url\":\"#gallery\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"l4\",\"label\":\"FAQ\",\"url\":\"#band\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0}]",
+    "transparent_json": null,
+    "created_at": "2026-12-18T09:35:11.942183700+00:00",
+    "updated_at": "2026-12-21T03:20:51.608264700+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1797586511942",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-18T09:35:11.942183700+00:00",
+      "updated_at": "2026-12-18T09:35:11.942183700+00:00",
+      "sections": [
+        {
+          "id": "sec-2b58eaac-f2b8-41d4-af82-81cf953ce845",
+          "section_key": "hero",
+          "component_type": "custom",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/hero.html",
+          "props_json": null,
+          "created_at": "2026-12-18T09:37:05.329612100+00:00",
+          "updated_at": "2026-12-18T09:43:10.377349900+00:00"
+        },
+        {
+          "id": "sec-1e1fecf5-529f-4763-a357-a6dda6b12a1c",
+          "section_key": "proof",
+          "component_type": "custom",
+          "position": 1,
+          "is_visible": true,
+          "file_path": "pages/home/sections/proof.html",
+          "props_json": null,
+          "created_at": "2026-12-18T09:37:05.641751+00:00",
+          "updated_at": "2026-12-18T09:43:10.377349900+00:00"
+        },
+        {
+          "id": "sec-5ffabb9f-743e-4bbd-a7a8-c927af362dd0",
+          "section_key": "gallery",
+          "component_type": "custom",
+          "position": 2,
+          "is_visible": true,
+          "file_path": "pages/home/sections/gallery.html",
+          "props_json": null,
+          "created_at": "2026-12-18T09:37:06.007479100+00:00",
+          "updated_at": "2026-12-18T09:43:10.377349900+00:00"
+        },
+        {
+          "id": "sec-255c6561-e3d6-4de1-8b34-decf56cefe1d",
+          "section_key": "process",
+          "component_type": "custom",
+          "position": 3,
+          "is_visible": true,
+          "file_path": "pages/home/sections/process.html",
+          "props_json": null,
+          "created_at": "2026-12-18T09:37:06.327876600+00:00",
+          "updated_at": "2026-12-18T09:43:10.377349900+00:00"
+        },
+        {
+          "id": "sec-dd385d7a-2376-4d6c-a2ff-ea12842482c9",
+          "section_key": "band",
+          "component_type": "custom",
+          "position": 4,
+          "is_visible": true,
+          "file_path": "pages/home/sections/band.html",
+          "props_json": null,
+          "created_at": "2026-12-18T09:37:06.548052600+00:00",
+          "updated_at": "2026-12-18T09:43:10.377349900+00:00"
+        }
+      ]
+    }
+  ]
+}

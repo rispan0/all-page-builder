@@ -1,0 +1,169 @@
+{
+  "id": "proj-1796972726459",
+  "name": "VoltRide",
+  "slug": "jualan-motor",
+  "logo": null,
+  "palette": "teal-ocean",
+  "typeface": "spacegrotesk-inter",
+  "created_at": "2026-12-11T07:05:26.459181100+00:00",
+  "updated_at": "2026-12-11T11:08:19.259219600+00:00",
+  "layout": {
+    "id": "lay-1796972726459",
+    "link_size": "medium",
+    "show_theme_toggle": true,
+    "nav_alignment": "right",
+    "navbar_behavior": "fixed",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": "[{\"id\":\"link-1\",\"label\":\"Model\",\"url\":\"#model\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-7\",\"label\":\"Galeri\",\"url\":\"#galeri\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-2\",\"label\":\"Hitung hemat\",\"url\":\"#hemat\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-3\",\"label\":\"Harga\",\"url\":\"#harga\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-4\",\"label\":\"Cara beli\",\"url\":\"#cara\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-5\",\"label\":\"FAQ\",\"url\":\"#faq\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-6\",\"label\":\"Lokasi\",\"url\":\"#lokasi\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0}]",
+    "transparent_json": null,
+    "created_at": "2026-12-11T07:05:26.459181100+00:00",
+    "updated_at": "2026-12-14T08:14:28.753298500+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1796972726459",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-11T07:05:26.459181100+00:00",
+      "updated_at": "2026-12-11T07:05:26.459181100+00:00",
+      "sections": [
+        {
+          "id": "sec-7567387b-a332-4ac8-85bd-29aaba284ed1",
+          "section_key": "hero",
+          "component_type": "hero",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/hero.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:31.052808800+00:00",
+          "updated_at": "2026-12-14T08:11:20.206604700+00:00"
+        },
+        {
+          "id": "sec-7f181c5f-3bed-4167-9af0-bd2ad1c51d93",
+          "section_key": "model",
+          "component_type": "bento",
+          "position": 1,
+          "is_visible": true,
+          "file_path": "pages/home/sections/model.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:32.258073800+00:00",
+          "updated_at": "2026-12-11T11:06:00.733111+00:00"
+        },
+        {
+          "id": "sec-93c2311c-65bc-4fa0-add4-2cb2836d3a20",
+          "section_key": "galeri",
+          "component_type": "gallery",
+          "position": 2,
+          "is_visible": true,
+          "file_path": "pages/home/sections/galeri.html",
+          "props_json": null,
+          "created_at": "2026-12-11T08:37:42.812341600+00:00",
+          "updated_at": "2026-12-11T08:40:41.080721400+00:00"
+        },
+        {
+          "id": "sec-cac4a8e1-98bd-4352-b047-1cdc92e6feb6",
+          "section_key": "angka",
+          "component_type": "stats",
+          "position": 3,
+          "is_visible": true,
+          "file_path": "pages/home/sections/angka.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:33.491763500+00:00",
+          "updated_at": "2026-12-11T11:06:00.733111+00:00"
+        },
+        {
+          "id": "sec-a81be483-4343-4114-9b3b-55d2e9af6dad",
+          "section_key": "hemat",
+          "component_type": "calculator",
+          "position": 4,
+          "is_visible": true,
+          "file_path": "pages/home/sections/hemat.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:34.982980300+00:00",
+          "updated_at": "2026-12-11T07:42:42.869397500+00:00"
+        },
+        {
+          "id": "sec-b1524401-6b47-4811-bbea-0f20f94f3ff7",
+          "section_key": "harga",
+          "component_type": "pricing",
+          "position": 5,
+          "is_visible": true,
+          "file_path": "pages/home/sections/harga.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:36.145324200+00:00",
+          "updated_at": "2026-12-11T07:42:42.869397500+00:00"
+        },
+        {
+          "id": "sec-2af486fe-0389-41a4-bc75-cc16c601ae6b",
+          "section_key": "pernyataan",
+          "component_type": "statement",
+          "position": 6,
+          "is_visible": true,
+          "file_path": "pages/home/sections/pernyataan.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:37.344946300+00:00",
+          "updated_at": "2026-12-11T07:42:42.869397500+00:00"
+        },
+        {
+          "id": "sec-d27b8994-575b-44a1-9aef-bfa49be700df",
+          "section_key": "cara",
+          "component_type": "steps",
+          "position": 7,
+          "is_visible": true,
+          "file_path": "pages/home/sections/cara.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:39.117035200+00:00",
+          "updated_at": "2026-12-11T07:42:42.869397500+00:00"
+        },
+        {
+          "id": "sec-d8f1f1d4-e792-4a85-beb5-fef484c4bf2b",
+          "section_key": "jaminan",
+          "component_type": "bento",
+          "position": 8,
+          "is_visible": true,
+          "file_path": "pages/home/sections/jaminan.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:39.718059800+00:00",
+          "updated_at": "2026-12-11T11:06:00.733111+00:00"
+        },
+        {
+          "id": "sec-a00dc9f9-bf85-4162-850f-32b4dcdf38ae",
+          "section_key": "faq",
+          "component_type": "faq",
+          "position": 9,
+          "is_visible": true,
+          "file_path": "pages/home/sections/faq.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:40.372746+00:00",
+          "updated_at": "2026-12-11T07:42:42.869397500+00:00"
+        },
+        {
+          "id": "sec-dcb78d56-3e93-4b70-ab29-1a63e7ee1e69",
+          "section_key": "ajakan",
+          "component_type": "cta",
+          "position": 10,
+          "is_visible": true,
+          "file_path": "pages/home/sections/ajakan.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:40.969956+00:00",
+          "updated_at": "2026-12-11T12:43:56.934609300+00:00"
+        },
+        {
+          "id": "sec-f42fc11c-2045-4708-ba1c-92467d2309d8",
+          "section_key": "lokasi",
+          "component_type": "contact",
+          "position": 11,
+          "is_visible": true,
+          "file_path": "pages/home/sections/lokasi.html",
+          "props_json": null,
+          "created_at": "2026-12-11T07:36:41.620743+00:00",
+          "updated_at": "2026-12-11T07:42:42.869397500+00:00"
+        }
+      ]
+    }
+  ]
+}

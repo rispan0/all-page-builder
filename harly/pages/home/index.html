@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Arunika Touring</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <style id="pb-site-styling">
+/* Page Builder Static Style */
+:root {
+  color-scheme: light dark;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background-color: var(--background, #ffffff);
+  color: var(--foreground, #09090b);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+}
+h1, h2, .font-heading {
+  font-family: var(--font-heading, var(--font-sans, sans-serif));
+}
+/* Layout header styles, shared by the canvas (canvas-compiler.ts) and the assembled site (site_assembler.rs). */
+header[data-link-size="small"] .nav-links a { font-size: 0.8125rem !important; line-height: 1.25rem !important; padding: 0.25rem 0.625rem !important; }
+header[data-link-size="medium"] .nav-links a { font-size: 0.875rem !important; line-height: 1.375rem !important; padding: 0.375rem 0.75rem !important; }
+header[data-link-size="large"] .nav-links a { font-size: 1rem !important; line-height: 1.5rem !important; padding: 0.5rem 0.875rem !important; }
+header[data-alignment="left"] .nav-links { justify-content: flex-start !important; }
+header[data-alignment="center"] .nav-links { justify-content: center !important; }
+header[data-alignment="right"] .nav-links { justify-content: flex-end !important; }
+header[data-behavior="transparent"] { transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
+/* Initial state (unscrolled) */
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="none"] { background-color: transparent !important; backdrop-filter: none !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="dark"] { background-color: rgba(15, 23, 42, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-bg-initial="light"] { background-color: rgba(255, 255, 255, 0.8) !important; backdrop-filter: blur(12px) !important; border-bottom-color: transparent !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"]:not([data-scrolled="true"])[data-transparent-text-initial="dark"] a { color: #0f172a !important; }
+/* Scrolled state (scrolled > 20px) */
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="light"] { background-color: rgba(255, 255, 255, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(229, 231, 235, 0.8)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="dark"] { background-color: rgba(15, 23, 42, 0.95) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.08)) !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-bg-scrolled="primary"] { background-color: var(--primary, #09090b) !important; backdrop-filter: blur(12px) !important; border-bottom: 1px solid var(--border, rgba(255, 255, 255, 0.1)) !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="light"] a { color: #ffffff !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] { color: #0f172a !important; }
+header[data-behavior="transparent"][data-scrolled="true"][data-transparent-text-scrolled="dark"] a { color: #0f172a !important; }
+/* The header carries the background in every state, so its content (the template's own <nav>) stays clear of it. */
+header[data-behavior="transparent"] > * { background-color: transparent !important; backdrop-filter: none !important; }
+/* One bottom border: the header's (behaviour classes or the transparent scrolled state), not also the template <nav>'s. */
+#pb-layout-header > * { border-bottom-width: 0 !important; }
+/* Auto-hide: header_runtime.js sets data-hidden while the visitor scrolls down. */
+header[data-behavior="auto-hide"][data-hidden="true"] { transform: translateY(-100%); }
+
+:root{--background:oklch(1 0 0);--foreground:oklch(0.12 0 0);--card:oklch(1 0 0);--card-foreground:oklch(0.12 0 0);--popover:oklch(1 0 0);--popover-foreground:oklch(0.12 0 0);--muted:oklch(0.96 0 0);--muted-foreground:oklch(0.45 0 0);--primary:oklch(0.55 0.24 27);--primary-foreground:oklch(1 0 0);--secondary:oklch(0.94 0 0);--secondary-foreground:oklch(0.12 0 0);--accent:oklch(0.94 0 0);--accent-foreground:oklch(0.12 0 0);--border:oklch(0 0 0 / 10%);--input:oklch(0 0 0 / 10%);--ring:oklch(0.55 0.24 27);--brand-primary:oklch(0.55 0.24 27);}.dark{--background:oklch(0.12 0 0);--foreground:oklch(0.98 0 0);--card:oklch(0.17 0 0);--card-foreground:oklch(0.98 0 0);--popover:oklch(0.17 0 0);--popover-foreground:oklch(0.98 0 0);--muted:oklch(0.22 0 0);--muted-foreground:oklch(0.7 0 0);--primary:oklch(0.65 0.22 27);--primary-foreground:oklch(0.12 0 0);--secondary:oklch(0.25 0 0);--secondary-foreground:oklch(0.98 0 0);--accent:oklch(0.25 0 0);--accent-foreground:oklch(0.98 0 0);--border:oklch(1 0 0 / 10%);--input:oklch(1 0 0 / 10%);--ring:oklch(0.65 0.22 27);--brand-primary:oklch(0.55 0.24 27);}[data-bg-mode="light"]{--primary:oklch(0.55 0.24 27);--primary-foreground:oklch(1 0 0);--secondary:oklch(0.94 0 0);--secondary-foreground:oklch(0.12 0 0);--accent:oklch(0.94 0 0);--accent-foreground:oklch(0.12 0 0);--ring:oklch(0.55 0.24 27);--brand-primary:oklch(0.55 0.24 27);}[data-bg-mode="dark"]{--primary:oklch(0.65 0.22 27);--primary-foreground:oklch(0.12 0 0);--secondary:oklch(0.25 0 0);--secondary-foreground:oklch(0.98 0 0);--accent:oklch(0.25 0 0);--accent-foreground:oklch(0.98 0 0);--ring:oklch(0.65 0.22 27);--brand-primary:oklch(0.55 0.24 27);}
+:root{--font-heading:'DM Serif Display',ui-serif, Georgia, serif;--font-sans:'Inter',ui-sans-serif, system-ui, sans-serif;}body{font-family:var(--font-sans);}h1,h2{font-family:var(--font-heading);}h3,h4,h5,h6{font-family:var(--font-sans)!important;}
+
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    function withOpacity(varName) {
+      return function(opts) {
+        var o = opts && opts.opacityValue;
+        if (!o || o.indexOf('var(') !== -1) {
+          return 'var(' + varName + ')';
+        }
+        return 'color-mix(in srgb, var(' + varName + ') calc(' + o + ' * 100%), transparent)';
+      };
+    }
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['var(--font-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            heading: ['var(--font-heading)', 'var(--font-sans)', 'sans-serif'],
+          },
+          colors: {
+            border: 'var(--border)',
+            background: withOpacity('--background'),
+            foreground: withOpacity('--foreground'),
+            primary: {
+              DEFAULT: withOpacity('--primary'),
+              foreground: 'var(--primary-foreground)'
+            },
+            card: {
+              DEFAULT: withOpacity('--card'),
+              foreground: 'var(--card-foreground)'
+            },
+            muted: {
+              DEFAULT: withOpacity('--muted'),
+              foreground: 'var(--muted-foreground)'
+            },
+            accent: {
+              DEFAULT: withOpacity('--accent'),
+              foreground: 'var(--accent-foreground)'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer-umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="./script.js" defer></script>
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
+  <header id="pb-layout-header" class="sticky top-0 z-50 transition-transform duration-300 bg-background/95 backdrop-blur-md border-b border-border data-[alignment=right]:[&_nav]:justify-between [&_.nav-links]:justify-end data-[link-size=medium]:[&_nav_a]:text-sm data-[link-size=medium]:[&_nav_a]:py-1.5 data-[link-size=medium]:[&_nav_a]:px-3 [&_[data-theme-toggle]]:hidden" data-behavior="auto-hide" data-link-size="medium" data-alignment="right">
+    <nav class="w-full bg-background/95 backdrop-blur-md transition-colors border-b border-border">
+  <div class="mx-auto flex h-16 max-w-7xl items-center px-4 sm:px-6 lg:px-8">
+    <a href="/" data-slot="brand-logo" class="flex shrink-0 items-center gap-3 text-decoration-none">
+      <span class="inline-flex items-center gap-3"><div class="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground shadow-sm">A</div>
+      <span class="text-lg font-heading font-bold tracking-tight">Arunika Touring</span></span>
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <div class="nav-links hidden md:flex md:flex-1 md:items-center md:px-8 gap-1.5 font-medium font-sans">
+      <a href="#desain" data-nav-id="link-1" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Desain</a>
+      <a href="#mesin" data-nav-id="link-2" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Mesin</a>
+      <a href="#spek" data-nav-id="link-3" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Spesifikasi</a>
+      <a href="#booking" data-nav-id="link-4" class="rounded-lg px-3 py-1.5 opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Test ride</a>
+    </div>
+
+    <!-- Right Actions -->
+    <div class="ml-auto flex shrink-0 items-center gap-2">
+      <button type="button" data-interactive-trigger="true" data-theme-toggle="true" aria-label="Toggle theme" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+        <svg class="hidden h-4 w-4 dark:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path>
+          <path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path>
+          <path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path>
+          <path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path>
+          <path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg class="block h-4 w-4 dark:hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <!-- Mobile Hamburger Button -->
+      <button type="button" data-interactive-trigger="true" data-action="toggle-mobile-menu" aria-label="Toggle mobile menu" class="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-background text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer">
+        <svg class="h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Dropdown -->
+  <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-background px-4 pt-2 pb-3 space-y-1 font-sans">
+    <a href="#desain" data-nav-id="link-1" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Desain</a>
+    <a href="#mesin" data-nav-id="link-2" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Mesin</a>
+    <a href="#spek" data-nav-id="link-3" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Spesifikasi</a>
+    <a href="#booking" data-nav-id="link-4" class="block rounded-md px-3 py-2 text-sm font-medium opacity-80 font-sans transition hover:opacity-100 hover:bg-accent hover:text-foreground">Test ride</a>
+  </div>
+</nav>
+  </header>
+  <main id="pb-main-canvas" class="flex flex-col min-h-[50vh] flex-1">
+    <section id="tur" data-section-key="tur" data-component-type="showcase" data-section-id="sec-d534faf6-0c3c-4794-9bb7-7e3f23c252d0">
+  <div class="at-stage">
+    <div class="at-spot" aria-hidden="true"></div>
+    <model-viewer class="at-model" src="assets/home/motor-touring-1797424841234411.glb" alt="Model 3D motor touring Arunika berwarna krem dan teal dengan jok kulit dan dua boks samping" loading="eager" camera-orbit="55deg 78deg 5.2m" camera-target="0m 0.65m 0m" field-of-view="30deg" min-camera-orbit="auto auto 1m" max-camera-orbit="auto auto 12m" min-field-of-view="10deg" interpolation-decay="90" exposure="1.15" shadow-intensity="1.4" shadow-softness="0.9" environment-image="neutral" interaction-prompt="none" disable-zoom></model-viewer>
+    <div class="at-progress" aria-hidden="true"><span></span></div>
+  </div>
+
+  <div class="at-track">
+    <div id="awal" class="at-ch at-hero" data-orbit="55,78,5.2" data-target="0,0.62,0" data-shift="0,0.06" data-mobile-y="-0.05">
+      <div class="at-hero-top">
+        <h1>Arunika Touring</h1>
+        <p>Konsep motor touring 650 cc dari Bandung, untuk yang menikmati jalan pulang sama seperti jalan pergi.</p>
+      </div>
+      <div class="at-actions">
+        <a class="at-btn" href="#booking">Booking test ride</a>
+        <a class="at-link" href="#desain">Kelilingi motornya</a>
+      </div>
+    </div>
+
+    <div class="at-ch at-bottom" data-orbit="90,82,5" data-target="0,0.65,0" data-shift="0,-0.08">
+      <div class="at-facts">
+        <div><strong>Retro modern</strong><p>Siluet lama yang hangat, detail yang dirancang untuk hari ini.</p></div>
+        <div><strong>Jarak jauh</strong><p>Posisi duduk santai untuk hari yang diisi ratusan kilometer.</p></div>
+        <div><strong>Muatan lapang</strong><p>Dua boks samping, jadi punggung bebas dari ransel.</p></div>
+      </div>
+    </div>
+
+    <div id="desain" class="at-ch at-left" data-orbit="35,76,4.6" data-target="0,0.65,0" data-shift="0.2,0">
+      <div class="at-copy">
+        <h2>Bentuk yang tidak terburu-buru</h2>
+        <p>Kami membayangkan motor yang enak dilihat saat diparkir di warung kopi pinggir jalan. Garisnya sederhana, tangkinya berisi, dan tiap bagian punya alasan untuk ada.</p>
+        <img class="at-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto sketsa rancangan Arunika Touring">
+      </div>
+    </div>
+
+    <div class="at-ch at-right" data-orbit="120,60,4.3" data-target="0,0.9,0.15" data-shift="-0.18,0">
+      <div class="at-copy">
+        <h2>Krem pagi, teal hutan</h2>
+        <p>Krem untuk kesan hangat yang tidak cepat bosan, teal tua untuk kedalaman saat kena cahaya sore. Keduanya dilapisi pernis bening berkilap.</p>
+        <ul class="at-swatches">
+          <li><i class="at-sw-cream"></i>Krem pagi</li>
+          <li><i class="at-sw-teal"></i>Teal hutan</li>
+          <li><i class="at-sw-tan"></i>Kulit cokelat</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="at-ch at-left" data-orbit="18,82,2.8" data-target="0,0.85,0.75" data-shift="0.18,0">
+      <div class="at-copy">
+        <h2>Terang di depan</h2>
+        <p>Lampu depan bulat bercahaya hangat, dibuat agar kabut tanjakan menuju Lembang tidak terasa menakutkan.</p>
+      </div>
+    </div>
+
+    <div class="at-ch at-right" data-orbit="180,78,3.6" data-target="0,0.7,-0.9" data-shift="-0.2,0">
+      <div class="at-copy">
+        <h2>Jelas dari belakang</h2>
+        <p>Lampu rem merah menyala tegas, ditemani sein kuning di sisi. Kendaraan di belakang tahu niat Anda lebih awal.</p>
+      </div>
+    </div>
+
+    <div class="at-ch at-left" data-orbit="162,38,2.6" data-target="0,1.05,0.35" data-shift="0.18,0">
+      <div class="at-copy">
+        <h2>Semua di depan mata</h2>
+        <p>Setang lebar dan tinggi menjaga bahu tetap rileks. Panel digital berpendar lembut, cukup dilirik tanpa mengalihkan perhatian dari jalan.</p>
+      </div>
+    </div>
+
+    <div class="at-ch at-right" data-orbit="112,60,3.8" data-target="0,0.8,-0.3" data-shift="-0.22,0">
+      <div class="at-copy">
+        <h2>Jok kulit yang menua dengan baik</h2>
+        <p>Warna cokelatnya akan makin dalam seiring perjalanan. Bentuknya panjang dan rata, memberi ruang untuk bergeser dan untuk teman seperjalanan.</p>
+      </div>
+    </div>
+
+    <div class="at-ch at-left" data-orbit="142,74,3.4" data-target="0,0.62,-0.7" data-shift="0.18,0">
+      <div class="at-copy">
+        <h2>Bawa secukupnya, pulang dengan oleh-oleh</h2>
+        <p>Dua boks samping dirancang menampung jas hujan, baju ganti, dan sekantong kopi dari petani yang Anda temui.</p>
+        <p class="at-big">2 × 30 L <small>target konsep</small></p>
+      </div>
+    </div>
+
+    <div id="mesin" class="at-ch at-right" data-orbit="65,84,3.8" data-target="0,0.5,0.05" data-shift="-0.22,0">
+      <div class="at-copy">
+        <p class="at-huge">650</p>
+        <h2>Mesin yang tenang</h2>
+        <p>Tenaga yang dikejar bukan yang paling meledak, melainkan yang halus di putaran bawah dan santai di jalan panjang.</p>
+      </div>
+    </div>
+
+    <div class="at-ch at-left" data-orbit="68,86,2.8" data-target="0,0.36,0.8" data-shift="0.18,0">
+      <div class="at-copy">
+        <h2>Berpijak mantap</h2>
+        <p>Roda berprofil tebal dengan ban beralur untuk aspal basah, sambungan jembatan, dan jalan desa yang tidak selalu mulus.</p>
+      </div>
+    </div>
+
+    <div id="spek" class="at-ch at-center at-paper" data-orbit="90,82,6" data-target="0,0.65,0" data-shift="0,0" data-dim="0">
+      <div class="at-wide">
+        <h2>Spesifikasi target konsep</h2>
+        <p>Angka berikut adalah sasaran rancangan, belum hasil uji.</p>
+        <dl class="at-spec">
+          <div><dt>Kapasitas mesin</dt><dd>650 cc</dd></div>
+          <div><dt>Tenaga maksimum</dt><dd>48 hp</dd></div>
+          <div><dt>Torsi maksimum</dt><dd>62 Nm</dd></div>
+          <div><dt>Kapasitas tangki</dt><dd>20 liter</dd></div>
+          <div><dt>Tinggi jok</dt><dd>800 mm</dd></div>
+          <div><dt>Berat isi</dt><dd>215 kg</dd></div>
+          <div><dt>Boks samping</dt><dd>2 × 30 liter</dd></div>
+          <div><dt>Transmisi</dt><dd>6 percepatan</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div id="rute" class="at-ch at-center" data-orbit="60,78,6" data-target="0,0.65,0" data-shift="0,0" data-dim="0.12">
+      <div class="at-wide">
+        <h2>Tiga pagi yang ingin kami jalani</h2>
+        <p>Contoh rute dari Bandung. Jarak kira-kira, sekali jalan.</p>
+        <div class="at-routes">
+          <article>
+            <img class="at-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto jalan menuju Ciwidey">
+            <h3>Ciwidey</h3><p>Sekitar 50 km. Udara dingin, kebun teh, sarapan hangat.</p>
+          </article>
+          <article>
+            <img class="at-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto danau di Pangalengan">
+            <h3>Pangalengan</h3><p>Sekitar 45 km. Tikungan lembut menuju tepi Situ Cileunca.</p>
+          </article>
+          <article>
+            <img class="at-photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='pb-placeholder'%3E%3ClinearGradient id='g' x2='1' y2='1'%3E%3Cstop stop-color='%23f4f4f5'/%3E%3Cstop offset='1' stop-color='%23e4e4e7'/%3E%3C/linearGradient%3E%3Crect width='100%25' height='100%25' fill='url(%23g)'/%3E%3Csvg x='50%25' y='50%25' overflow='visible'%3E%3Cg transform='translate(-20 -18)' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='1' width='38' height='34' rx='6'/%3E%3Ccircle cx='13' cy='12' r='3.5'/%3E%3Cpath d='m39 25-9-9L8 35'/%3E%3C/g%3E%3C/svg%3E%3C/svg%3E" data-placeholder alt="Foto pantai Pangandaran">
+            <h3>Pangandaran</h3><p>Sekitar 200 km. Seharian penuh, berakhir dengan suara ombak.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div id="tanya" class="at-ch at-center" data-orbit="200,76,5.6" data-target="0,0.65,0" data-shift="0,0" data-dim="0.1">
+      <div class="at-wide at-faq">
+        <h2>Sebelum bertanya, mungkin ini</h2>
+        <div>
+          <details open><summary>Apakah motor ini sudah dijual?</summary><p>Belum. Arunika Touring masih berupa konsep yang kami pamerkan.</p></details>
+          <details><summary>Apa yang dilakukan saat test ride?</summary><p>Jadwal dan unit yang tersedia dikonfirmasi lewat WhatsApp setelah Anda mendaftar.</p></details>
+          <details><summary>Apakah angka spesifikasinya final?</summary><p>Belum. Semua angka adalah target rancangan dan bisa berubah.</p></details>
+          <details><summary>Saya di luar Bandung, bisa ikut?</summary><p>Bisa bertanya lewat WhatsApp. Test ride direncanakan di Bandung.</p></details>
+        </div>
+      </div>
+    </div>
+
+    <div id="booking" class="at-ch at-left at-book" data-orbit="42,80,5" data-target="0,0.62,0" data-shift="0.22,0">
+      <div class="at-copy">
+        <h2>Rasakan paginya sendiri</h2>
+        <p>Daftarkan diri untuk test ride di Bandung. Sebutkan nama, hari yang Anda inginkan, dan pengalaman berkendara Anda.</p>
+        <a class="at-btn" data-placeholder href="https://wa.me/62XXXXXXXXXX?text=Halo%2C%20saya%20ingin%20booking%20test%20ride%20Arunika%20Touring%20650%20cc%20di%20Bandung." target="_blank" rel="noopener">Booking lewat WhatsApp</a>
+        <ul class="at-meta">
+          <li><svg class="lucide lucide-map-pin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Bandung, titik temu dikabari lewat pesan</span></li>
+          <li><svg class="lucide lucide-clock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-placeholder>Sabtu dan Minggu, 08.00–15.00 (sementara)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+  <div id="pb-layout-footer" class="mt-auto">
+    <footer class="bg-foreground text-background"><div class="mx-auto max-w-6xl px-6 py-16"><p class="font-heading text-5xl md:text-7xl leading-none">Arunika Touring</p><div class="mt-10 flex flex-col gap-3 md:flex-row md:justify-between"><p>Konsep motor touring 650 cc dari Bandung.</p><p>Angka spesifikasi adalah target rancangan.</p><p>© 2026 Arunika Touring</p></div></div></footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "id": "proj-1797585379890",
+  "name": "Copperline Gym",
+  "slug": "gim",
+  "logo": null,
+  "palette": "slate-neutral",
+  "typeface": "geist",
+  "created_at": "2026-12-18T09:16:19.890257400+00:00",
+  "updated_at": "2026-12-18T09:20:51.816951300+00:00",
+  "layout": {
+    "id": "lay-1797585379890",
+    "link_size": "medium",
+    "show_theme_toggle": false,
+    "nav_alignment": "left",
+    "navbar_behavior": "transparent",
+    "header_html_path": "layout/header.html",
+    "footer_html_path": "layout/footer.html",
+    "menu_json": "[{\"id\":\"link-1\",\"label\":\"Home\",\"url\":\"/\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-2\",\"label\":\"Training\",\"url\":\"#flythrough\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-3\",\"label\":\"Zones\",\"url\":\"#flythrough\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-4\",\"label\":\"Coaches\",\"url\":\"#flythrough\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-5\",\"label\":\"Membership\",\"url\":\"#flythrough\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0},{\"id\":\"link-6\",\"label\":\"Visit\",\"url\":\"#flythrough\",\"target\":null,\"is_visible\":true,\"parent_id\":null,\"position\":0}]",
+    "transparent_json": "{\"position\":\"fixed\",\"bgInitial\":\"none\",\"textInitial\":\"light\",\"bgScrolled\":\"dark\",\"textScrolled\":\"light\"}",
+    "created_at": "2026-12-18T09:16:19.890257400+00:00",
+    "updated_at": "2026-12-18T11:32:23.118708700+00:00"
+  },
+  "pages": [
+    {
+      "id": "page-1797585379890",
+      "title": "Home",
+      "slug": "home",
+      "is_root": true,
+      "hide_navbar": false,
+      "hide_footer": false,
+      "created_at": "2026-12-18T09:16:19.890257400+00:00",
+      "updated_at": "2026-12-18T09:16:19.890257400+00:00",
+      "sections": [
+        {
+          "id": "sec-aa94d5dd-f7d3-461e-8a2c-c845bb799f6a",
+          "section_key": "flythrough",
+          "component_type": "hero",
+          "position": 0,
+          "is_visible": true,
+          "file_path": "pages/home/sections/flythrough.html",
+          "props_json": null,
+          "created_at": "2026-12-18T09:17:37.001259900+00:00",
+          "updated_at": "2026-12-18T09:24:38.588975400+00:00"
+        }
+      ]
+    }
+  ]
+}
